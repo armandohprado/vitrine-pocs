@@ -1,0 +1,42 @@
+$ node scripts/verify.mjs
+
+== testes automatizados ==
+✔ caminho feliz: cliente do tenant correto lê o próprio pedido nas duas implementações (31.1002ms)
+✔ sem bearer token as duas implementações recusam acesso (8.7944ms)
+✔ acesso cruzado: fixture vulnerável expõe pedido de outro tenant; versão segura nega (6.6599ms)
+✔ manipulação de preço: fixture vulnerável aceita total do cliente; versão segura rejeita (10.0495ms)
+✔ lista de pedidos da loja respeita tenant e papel na versão segura (6.1544ms)
+✔ preço de novo pedido é recalculado no servidor seguro (4.2187ms)
+✔ versão segura envia headers de proteção e fixture vulnerável não envia (3.6335ms)
+✔ JSON nulo no PATCH é rejeitado sem derrubar o servidor seguro (3.7311ms)
+✔ entrada inválida não altera estado e payload excessivo é recusado na versão segura (3.6742ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.626
+
+== auditoria dinâmica e estática ==
+{
+  "dynamicChecksPassed": true,
+  "findingsCount": 5,
+  "intentionalMock": true
+}
+
+== geração do relatório ==
+relatórios gerados: docs/evidencias/relatorio-seguranca.md e report/index.html
+
+== checagem de acessibilidade ==
+acessibilidade: aprovada nas checagens locais
+
+== checagem de performance ==
+performance: aprovada (11047 bytes)
+
+== checagem da vitrine pública ==
+vitrine: 12/12 checagens aprovadas; pacote=27892 bytes
+vitrine: aprovada nas checagens locais
+
+verify: todas as verificações locais passaram
