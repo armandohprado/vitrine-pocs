@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração estática e verificável de agentes batch autônomos com API resiliente e browser headless persistente.">
+  <title>Vitrine técnica — agentes batch autônomos</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">vitrine técnica pública · demonstração estática</p>
+      <h1>Agentes batch autônomos com browser persistente</h1>
+      <p class="hero__lead">
+        Uma prova de conceito neutra para executar rotinas operacionais sem depender de
+        navegador interativo logado: API direta com resiliência, browser real em modo
+        headless, perfil isolado e evidências reproduzíveis.
+      </p>
+      <div class="hero__actions" aria-label="ações principais">
+        <a class="button button--primary" href="#demo">Ver demonstração</a>
+        <a class="button button--secondary" href="#verificacao">Ver números</a>
+      </div>
+    </div>
+    <aside class="hero__panel" aria-labelledby="status-title">
+      <span class="badge badge--success">verificação local concluída</span>
+      <h2 id="status-title">Execução de referência</h2>
+      <dl class="fact-list">
+        <div><dt>Data UTC</dt><dd>2026-11-29 02:55:36</dd></div>
+        <div><dt>Resultado</dt><dd>SUCESSO</dd></div>
+        <div><dt>Execuções</dt><dd>2 com exit code 0</dd></div>
+        <div><dt>Sessão do browser</dt><dd>contador persistente 1 → 2</dd></div>
+      </dl>
+    </aside>
+  </header>
+
+  <main id="conteudo">
+    <section class="section" aria-labelledby="prova-title">
+      <div class="section__heading">
+        <p class="eyebrow">o que esta POC prova</p>
+        <h2 id="prova-title">Capacidades demonstradas</h2>
+      </div>
+      <div class="proof-grid">
+        <article class="proof-card">
+          <span class="proof-card__number">01</span>
+          <h3>Rotina batch autônoma</h3>
+          <p>O orquestrador inicia, executa conectores, grava relatório JSON e termina sem intervenção humana.</p>
+        </article>
+        <article class="proof-card">
+          <span class="proof-card__number">02</span>
+          <h3>API direta resiliente</h3>
+          <p>Chamadas HTTP usam timeout, retry com backoff e falha explícita quando o endpoint não responde.</p>
+        </article>
+        <article class="proof-card">
+          <span class="proof-card__number">03</span>
+          <h3>Browser real sem sessão interativa</h3>
+          <p>Um navegador real executa em modo headless com perfil isolado e persistente entre processos.</p>
+        </article>
+        <article class="proof-card">
+          <span class="proof-card__number">04</span>
+          <h3>Observabilidade mínima</h3>
+          <p>Cada execução produz stdout estruturado, relatório versionado e exit code compatível com automação.</p>
+        </article>
+        <article class="proof-card">
+          <span class="proof-card__number">05</span>
+          <h3>Verificação repetível</h3>
+          <p>A prova executa duas rodadas contra fixtures locais controladas e valida cookie, contador e chamadas reais.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="demo" class="section demo-section" aria-labelledby="demo-title">
+      <div class="section__heading section__heading--split">
+        <div>
+          <p class="eyebrow">demo interativa sem backend</p>
+          <h2 id="demo-title">Replay fiel de uma execução real</h2>
+          <p>
+            Os eventos abaixo reproduzem a sequência e os valores observados agora na verificação
+            local da POC. A camada de dados do navegador é uma simulação embutida e não chama rede.
+          </p>
+        </div>
+        <button id="replay-button" class="button button--primary" type="button">Executar replay</button>
+      </div>
+
+      <div class="demo-layout">
+        <section class="console-card" aria-labelledby="console-title">
+          <div class="console-card__header">
+            <h3 id="console-title">Console do agente</h3>
+            <span id="replay-status" class="badge badge--info">pronto</span>
+          </div>
+          <ol id="replay-log" class="replay-log" aria-live="polite" aria-label="eventos do replay">
+            <li class="replay-log__empty">Aguardando início do replay.</li>
+          </ol>
+        </section>
+
+        <aside class="simulation-card" aria-labelledby="simulation-title">
+          <div class="simulation-card__header">
+            <h3 id="simulation-title">Camada local de exemplo</h3>
+            <span class="badge badge--simulated">SIMULADO</span>
+          </div>
+          <p>
+            Esta caixa replica, dentro do navegador, o formato das respostas usadas na POC.
+            Os registros são fictícios e existem apenas para demonstrar o contrato.
+          </p>
+          <dl class="state-list">
+            <div><dt>Transporte</dt><dd id="sim-transporte">local em memória</dd></div>
+            <div><dt>Registros de API</dt><dd id="sim-registros">2 registros fictícios</dd></div>
+            <div><dt>Contador do perfil</dt><dd id="sim-contador">1 → 2</dd></div>
+            <div><dt>Cookie reenviado</dt><dd id="sim-cookie">sim, na segunda carga</dd></div>
+          </dl>
+          <button id="simulate-button" class="button button--secondary" type="button">Consultar API simulada</button>
+          <pre id="sim-output" class="sim-output" aria-live="polite">{
+  "status": "aguardando consulta",
+  "origem": "SIMULADO"
+}</pre>
+        </aside>
+      </div>
+    </section>
+
+    <section id="verificacao" class="section" aria-labelledby="verificacao-title">
+      <div class="section__heading">
+        <p class="eyebrow">números verificados agora</p>
+        <h2 id="verificacao-title">Evidência executável</h2>
+      </div>
+      <div class="metrics-grid">
+        <article class="metric"><strong>7</strong><span>testes descobertos</span></article>
+        <article class="metric"><strong>6</strong><span>testes passando</span></article>
+        <article class="metric"><strong>1</strong><span>teste opt-in pulado</span></article>
+        <article class="metric"><strong>0</strong><span>falhas de teste</span></article>
+        <article class="metric"><strong>2</strong><span>execuções do agente com exit 0</span></article>
+        <article class="metric"><strong>2</strong><span>chamadas HTTP reais à fixture de API</span></article>
+        <article class="metric"><strong>2</strong><span>cargas HTML servidas ao browser real</span></article>
+        <article class="metric"><strong>1→2</strong><span>contador persistido no perfil isolado</span></article>
+        <article class="metric"><strong>38</strong><span>entradas materializadas no perfil de prova</span></article>
+        <article class="metric"><strong>631,35ms</strong><span>duração reportada da suíte de testes</span></article>
+      </div>
+      <div class="evidence-note">
+        <h3>Comandos executados nesta missão</h3>
+        <pre><code>pnpm test
+pnpm prove</code></pre>
+        <p>
+          Resultado da prova ponta a ponta: <strong>SUCESSO</strong>. A demonstração usa os valores das
+          execuções <code>2026-11-29T02-55-35-030Z</code> e <code>2026-11-29T02-55-35-617Z</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section architecture-section" aria-labelledby="architecture-title">
+      <div class="section__heading">
+        <p class="eyebrow">arquitetura em uma tela</p>
+        <h2 id="architecture-title">Fluxo da solução</h2>
+      </div>
+      <ol class="flow" aria-label="fluxo da arquitetura">
+        <li>
+          <strong>Agendador</strong>
+          <span>inicia o job em horários controlados</span>
+        </li>
+        <li>
+          <strong>Orquestrador batch</strong>
+          <span>executa conectores e consolida o resultado</span>
+        </li>
+        <li>
+          <strong>Conector de API</strong>
+          <span>usa timeout, retry e credenciais fora do código</span>
+        </li>
+        <li>
+          <strong>Browser headless</strong>
+          <span>mantém perfil isolado para sistemas sem API adequada</span>
+        </li>
+        <li>
+          <strong>Relatórios e alertas</strong>
+          <span>registram sucesso, falha parcial e rastreabilidade</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section two-column" aria-labelledby="stack-title">
+      <div>
+        <p class="eyebrow">stack</p>
+        <h2 id="stack-title">Tecnologias da POC</h2>
+        <ul class="plain-list">
+          <li>Node.js 22+ com módulos nativos e test runner</li>
+          <li>JavaScript sem dependências npm externas na POC</li>
+          <li>Chrome/Chromium/Edge em modo headless</li>
+          <li>Docker e Docker Compose para operação em container</li>
+          <li>pnpm para automação de verificação</li>
+          <li>GitHub Actions com workflow pinado no repositório de origem</li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">limites honestos</p>
+        <h2>O que esta página não afirma</h2>
+        <ul class="plain-list">
+          <li>Não demonstra integração real com sistemas externos de terceiros.</li>
+          <li>Não usa credenciais, dados pessoais ou informações comerciais.</li>
+          <li>Não executa backend, tracking, analytics ou chamadas de rede.</li>
+          <li>Não substitui validação operacional em infraestrutura real.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Demonstração pública estática. Dados operacionais fictícios estão marcados como
+      <strong>SIMULADO</strong>; números de verificação derivam da execução local citada acima.
+    </p>
+  </footer>
+</body>
+</html>
