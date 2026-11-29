@@ -1,8 +1,8 @@
 window.VITRINE_DADOS = {
   "rotulo": "SIMULADO",
-  "geradoEm": "2026-11-29T01:28:06.113Z",
+  "geradoEm": "2026-11-29T01:40:43.900Z",
   "execucaoReal": {
-    "geradoEm": "2026-11-29T01:28:05.309Z",
+    "geradoEm": "2026-11-29T01:40:43.152Z",
     "modo": "simulacao-local-sem-efeitos-externos",
     "node": "v26.13.1",
     "pnpm": "12.23.0",
@@ -11,19 +11,19 @@ window.VITRINE_DADOS = {
         "nome": "install",
         "comando": "pnpm install --frozen-lockfile",
         "codigoSaida": 0,
-        "saida": "✓ Lockfile passes supply-chain policies (verified 1h ago)\nLockfile is up to date, resolution step is skipped\nDone in 50ms using pnpm v12.23.0"
+        "saida": "✓ Lockfile passes supply-chain policies (verified 3m ago)\nLockfile is up to date, resolution step is skipped\nDone in 37ms using pnpm v12.23.0"
       },
       {
         "nome": "check",
         "comando": "pnpm run check",
         "codigoSaida": 0,
-        "saida": "$ node scripts/check-syntax.mjs\nSintaxe válida em 15 arquivo(s)."
+        "saida": "$ node scripts/check-syntax.mjs\nSintaxe válida em 17 arquivo(s)."
       },
       {
         "nome": "test",
         "comando": "pnpm test",
         "codigoSaida": 0,
-        "saida": "$ node --test\n✔ classificador identifica crítica urgente como prioridade crítica (0.7268ms)\n✔ classificador identifica elogio sem inflar integração externa (0.1327ms)\n✔ fila escalonada retém itens sem OK humano (0.7851ms)\n✔ URLs externas no HTML são limitadas a http/https (0.1102ms)\n✔ CSV neutraliza valores que poderiam virar fórmula em planilha (0.229ms)\n✔ validação de entrada rejeita estrutura incompleta (0.3213ms)\n✔ pipeline gera artefatos verificáveis em diretório temporário (64.1025ms)\n✔ vitrine estática passa na validação de integridade e privacidade (49.8192ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 262.7491"
+        "saida": "$ node --test\n✔ classificador identifica crítica urgente como prioridade crítica (0.7213ms)\n✔ classificador identifica elogio sem inflar integração externa (0.1627ms)\n✔ fila escalonada retém itens sem OK humano (1.0821ms)\n✔ URLs externas no HTML são limitadas a http/https (0.114ms)\n✔ CSV neutraliza valores que poderiam virar fórmula em planilha (0.254ms)\n✔ validação de entrada rejeita estrutura incompleta (0.3357ms)\n✔ pipeline gera artefatos verificáveis em diretório temporário (65.4825ms)\n✔ vitrine estática passa na validação de integridade e privacidade (59.116ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 279.826"
       },
       {
         "nome": "poc",
@@ -666,22 +666,22 @@ window.VITRINE_DADOS = {
       {
         "arquivo": "relatorios/relatorio-executivo.pdf",
         "bytes": 3390,
-        "sha256": "812c7e3a598f7b335ec8dd1e2f91c01764e73742c8e3a9af8d57054088707c44"
+        "sha256": "25a8bcfe1d56d706608f04f9ebd2e636a7f45701673ef62dd1951bbc47013222"
       },
       {
         "arquivo": "relatorios/balanco-mensal.pdf",
-        "bytes": 2483,
-        "sha256": "08ad03ebf8cbb8490633d1ce52e0f089289b174a95d308b335162041125a9beb"
+        "bytes": 2484,
+        "sha256": "f92460b9059a9b197130088f6d42383174e1c8f5d97e21384a0844387d1d4d76"
       },
       {
         "arquivo": "relatorios/clipping-mensal.pdf",
         "bytes": 7990,
-        "sha256": "477bcad23f7481a926f01e5573577b372a7f51c28e6edc5f4fc6c01e178363d0"
+        "sha256": "51f8dbd48ad0dd1562d453419e57ecb80eb56964e8af69a952913d91479eeaea"
       },
       {
         "arquivo": "painel/index.html",
         "bytes": 23494,
-        "sha256": "adf48ea5073b6f2df4e65a77ddb0a9fcaa35597c784918229249420fee30f7f3"
+        "sha256": "4557e8cbc66ab4ebef8e8ad56ffdf4d6e3d1554715d0a674b8b50b6a91d66be5"
       },
       {
         "arquivo": "whatsapp/alertas.json",

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração estática e simulada de uma POC de gestão de manutenção de frotas, com fluxo multi-perfil, relatórios e evidências técnicas.">
+  <title>Gestão de manutenção de frotas — demonstração estática</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="hero">
+    <nav class="top-nav" aria-label="Navegação principal">
+      <span class="brand">POC · vitrine técnica</span>
+      <ul>
+        <li><a href="#prova">Prova</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#verificacao">Verificação</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Demonstração estática · dados marcados como SIMULADO</p>
+        <h1>Gestão de manutenção de frotas</h1>
+        <p class="hero-lead">
+          Uma vitrine pública e autocontida da POC: o fluxo de solicitação, orçamento,
+          aprovação, execução e conclusão pode ser explorado no navegador sem backend,
+          sem chamadas externas e sem expor informações sensíveis.
+        </p>
+        <div class="hero-actions" aria-label="Ações principais">
+          <a class="button primary" href="#demo">Explorar demo</a>
+          <a class="button secondary" href="#verificacao">Ver evidências</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-labelledby="hero-card-title">
+        <h2 id="hero-card-title">Limites desta vitrine</h2>
+        <ul class="check-list">
+          <li>Somente HTML, CSS e JavaScript estáticos.</li>
+          <li>Caminhos relativos para publicação em subcaminho.</li>
+          <li>Camada de dados simulada no navegador.</li>
+          <li>Nenhum dado comercial, pessoal ou operacional real.</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section id="prova" class="section" aria-labelledby="prova-title">
+      <p class="eyebrow">O que a POC prova</p>
+      <h2 id="prova-title">Capacidades demonstradas</h2>
+      <div class="proof-grid">
+        <article class="proof-card">
+          <h3>Fluxo ponta a ponta</h3>
+          <p>Abertura de solicitação, orçamento, decisão gerencial, execução e conclusão com transições controladas.</p>
+        </article>
+        <article class="proof-card">
+          <h3>Permissões por perfil</h3>
+          <p>Ações separadas para administração, gestão, oficina e usuário operacional, com autorização no servidor na POC real.</p>
+        </article>
+        <article class="proof-card">
+          <h3>Persistência e contrato</h3>
+          <p>API REST com SQL real, regras de validação, histórico por veículo e contrato documentado.</p>
+        </article>
+        <article class="proof-card">
+          <h3>Relatórios e exportação</h3>
+          <p>Agregados operacionais, filtros por estado/unidade e exportação CSV no produto original.</p>
+        </article>
+        <article class="proof-card">
+          <h3>Segurança prática</h3>
+          <p>Sessões opacas, senha com scrypt, CSRF em mutações, rate limit básico e auditoria de ações sensíveis.</p>
+        </article>
+        <article class="proof-card">
+          <h3>Operação verificável</h3>
+          <p>Testes automatizados, backup local, pipeline de CI e medições registradas em relatórios de gate.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="demo" class="section demo-section" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Demo interativa · SIMULADO</p>
+          <h2 id="demo-title">Simulação do fluxo de manutenção</h2>
+          <p class="muted">
+            Escolha um perfil e uma solicitação. As ações disponíveis mudam conforme o estado,
+            reproduzindo a mesma máquina de estados da POC, mas com dados embutidos e fictícios.
+          </p>
+        </div>
+        <div class="demo-controls" aria-label="Controles da simulação">
+          <label for="role-select">Perfil simulado</label>
+          <select id="role-select">
+            <option value="gestor">Gestão</option>
+            <option value="oficina">Oficina</option>
+            <option value="admin">Administração</option>
+            <option value="usuario">Usuário operacional</option>
+          </select>
+          <button id="reset-demo" class="button secondary" type="button">Reiniciar simulação</button>
+          <button id="export-csv" class="button secondary" type="button">Exportar CSV simulado</button>
+        </div>
+      </div>
+
+      <div class="notice" role="note">
+        <strong>SIMULADO:</strong> veículos, oficinas, valores em pontos, prazos operacionais,
+        unidades e eventos abaixo são gerados apenas para demonstração. Não representam dados reais.
+      </div>
+
+      <div class="metric-grid" aria-label="Indicadores simulados">
+        <article class="metric"><strong id="metric-open">0</strong><span>abertas/orçadas</span></article>
+        <article class="metric"><strong id="metric-approved">0</strong><span>aprovadas</span></article>
+        <article class="metric"><strong id="metric-running">0</strong><span>em execução</span></article>
+        <article class="metric"><strong id="metric-done">0</strong><span>concluídas</span></article>
+      </div>
+
+      <div class="demo-grid">
+        <section class="panel-card" aria-labelledby="requests-title">
+          <div class="panel-heading">
+            <h3 id="requests-title">Solicitações</h3>
+            <span class="tag">SIMULADO</span>
+          </div>
+          <div id="request-list" class="request-list"></div>
+        </section>
+
+        <section class="panel-card detail-card" aria-labelledby="detail-title">
+          <div class="panel-heading">
+            <h3 id="detail-title">Detalhe e ações</h3>
+            <span id="detail-status" class="status-badge">selecione</span>
+          </div>
+          <div id="request-detail" class="request-detail" aria-live="polite">
+            <p class="muted">Selecione uma solicitação para visualizar eventos e ações disponíveis.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="lower-grid">
+        <section class="panel-card" aria-labelledby="report-title">
+          <div class="panel-heading">
+            <h3 id="report-title">Relatório operacional</h3>
+            <span class="tag">SIMULADO</span>
+          </div>
+          <div id="status-report" class="status-report"></div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="audit-title">
+          <div class="panel-heading">
+            <h3 id="audit-title">Trilha de auditoria</h3>
+            <span class="tag">SIMULADO</span>
+          </div>
+          <ol id="audit-log" class="audit-log"></ol>
+        </section>
+      </div>
+
+      <section class="panel-card" aria-labelledby="catalog-title">
+        <div class="panel-heading">
+          <h3 id="catalog-title">Cadastros de apoio</h3>
+          <span class="tag">SIMULADO</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Dados sintéticos usados pela camada simulada</caption>
+            <thead>
+              <tr>
+                <th scope="col">Tipo</th>
+                <th scope="col">Identificação</th>
+                <th scope="col">Descrição</th>
+                <th scope="col">UF</th>
+                <th scope="col">Unidade</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section id="stack" class="section" aria-labelledby="stack-title">
+      <p class="eyebrow">Stack e arquitetura</p>
+      <h2 id="stack-title">O que é real na POC e o que é simulado aqui</h2>
+      <div class="two-column">
+        <article class="panel-card">
+          <h3>POC verificada</h3>
+          <ul class="check-list">
+            <li>Node.js 26+ com SQLite nativo via <code>node:sqlite</code>.</li>
+            <li>API REST sem dependências externas de runtime.</li>
+            <li>HTML/CSS/JavaScript estático servido pela aplicação.</li>
+            <li>Testes com <code>node:test</code> contra servidor real em porta efêmera.</li>
+            <li>CI com checagem, testes, empacotamento e smoke do artefato.</li>
+          </ul>
+        </article>
+        <article class="panel-card">
+          <h3>Vitrine pública</h3>
+          <ul class="check-list">
+            <li>Sem servidor, cookies, banco, autenticação ou credenciais.</li>
+            <li>Sem chamadas de rede externa, fontes externas ou trackers.</li>
+            <li>Camada de dados embutida e marcada como SIMULADO.</li>
+            <li>Recursos referenciados apenas por caminhos relativos.</li>
+            <li>Pronta para publicação em subcaminho de site estático.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="verificacao" class="section" aria-labelledby="verification-title">
+      <p class="eyebrow">Evidências executadas agora</p>
+      <h2 id="verification-title">Números de verificação</h2>
+      <div class="verification-grid">
+        <article class="verification-card">
+          <strong>1/1</strong>
+          <span>teste automatizado da POC passando</span>
+          <code>pnpm run check</code>
+        </article>
+        <article class="verification-card">
+          <strong>0</strong>
+          <span>falhas na suíte executada em 739,6 ms</span>
+          <code>node --test</code>
+        </article>
+        <article class="verification-card">
+          <strong>0</strong>
+          <span>recursos externos detectados nesta vitrine</span>
+          <code>node scripts/check-vitrine.mjs</code>
+        </article>
+        <article class="verification-card">
+          <strong id="asset-total">42.705 bytes</strong>
+          <span>tamanho total dos três arquivos estáticos</span>
+          <code>HTML + CSS + JS</code>
+        </article>
+      </div>
+      <p class="muted small-print">
+        Verificação executada em 28/11/2026 no workspace da POC. Os números de teste dizem respeito
+        à POC real; os números de estaticidade e tamanho dizem respeito a esta vitrine.
+      </p>
+    </section>
+
+    <section class="section privacy-section" aria-labelledby="privacy-title">
+      <p class="eyebrow">Privacidade</p>
+      <h2 id="privacy-title">Conteúdo deliberadamente neutro</h2>
+      <p>
+        Esta página não identifica clientes, empresas, pessoas, propostas, valores comerciais,
+        prazos comerciais, links de origem, credenciais, tokens, e-mails ou telefones reais.
+        Os exemplos são sintéticos e existem somente para demonstrar comportamento de software.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Demonstração técnica estática · conteúdo SIMULADO · sem backend e sem rede externa.</p>
+  </footer>
+</body>
+</html>

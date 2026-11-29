@@ -108,7 +108,7 @@
               <label for="texto-classificador">Texto simulado para classificar</label>
               <textarea id="texto-classificador" name="texto">Urgente: moradores dizem que o problema continua e pedem resposta oficial hoje.</textarea>
               <p class="input-help">Escolha um exemplo ou edite o texto. Nenhum dado sai do navegador.</p>
-              <div class="example-row" aria-label="Exemplos simulados">
+              <div class="example-row" role="group" aria-label="Exemplos simulados">
                 <button class="chip" type="button" data-exemplo="Excelente iniciativa, finalmente uma explicação clara sobre o projeto.">Elogio claro</button>
                 <button class="chip" type="button" data-exemplo="Estou confuso. O link abre uma matéria, mas não diz onde enviar documentos.">Dúvida documental</button>
                 <button class="chip" type="button" data-exemplo="Péssimo, isso parece propaganda e não responde a reclamação sobre o atendimento.">Crítica ao atendimento</button>
@@ -153,7 +153,7 @@
               <strong>terminal — verificação local</strong>
               <button id="replay-button" class="button" type="button">Repetir replay</button>
             </div>
-            <pre id="terminal-replay" tabindex="0" aria-label="Saída da execução real da POC"></pre>
+            <pre id="terminal-replay" role="region" tabindex="0" aria-label="Saída da execução real da POC"></pre>
           </div>
         </section>
       </div>
@@ -181,7 +181,7 @@
           <p>Arquivos estáticos com caminhos relativos, prontos para copiar a pasta <code>vitrine/</code> para um repositório público servido por GitHub Pages em subcaminho.</p>
         </article>
       </div>
-      <div class="table-wrap artifacts-table">
+      <div class="table-wrap artifacts-table" role="region" tabindex="0" aria-label="Tabela de artefatos com rolagem horizontal">
         <table>
           <caption>Artefatos gerados pela pipeline real</caption>
           <thead>

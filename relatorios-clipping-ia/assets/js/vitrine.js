@@ -3,7 +3,12 @@
   const classificador = window.ClassificadorReal;
 
   if (!dados || !classificador) {
-    document.body.insertAdjacentHTML('afterbegin', '<div class="shell notice"><p>Não foi possível carregar os dados estáticos da demonstração.</p></div>');
+    const aviso = document.createElement('div');
+    aviso.className = 'shell notice';
+    const textoAviso = document.createElement('p');
+    textoAviso.textContent = 'Não foi possível carregar os dados estáticos da demonstração.';
+    aviso.appendChild(textoAviso);
+    document.body.prepend(aviso);
     return;
   }
 
@@ -24,6 +29,13 @@
     badge.className = `badge badge-${String(textoValor).replace(/[^a-z0-9-]/gi, '').toLowerCase()}`;
     badge.textContent = textoValor;
     return badge;
+  }
+
+  function adicionarBadges(container, ...valores) {
+    valores.forEach((valor, indice) => {
+      if (indice > 0) container.appendChild(document.createTextNode(' '));
+      container.appendChild(criarBadge(valor));
+    });
   }
 
   function criarCartaoMetrica(label, valor, observacao) {
@@ -82,7 +94,7 @@
       const item = document.createElement('article');
       item.className = `alert-item ${alerta.prioridade}`;
       const badges = document.createElement('div');
-      badges.append(criarBadge(alerta.prioridade), criarBadge('SIMULADO'));
+      adicionarBadges(badges, alerta.prioridade, 'SIMULADO');
       const titulo = document.createElement('h4');
       titulo.textContent = alerta.titulo;
       const fonte = document.createElement('p');
@@ -102,7 +114,7 @@
       const artigo = document.createElement('article');
       artigo.className = `radar-item ${item.analise.prioridade}`;
       const badges = document.createElement('div');
-      badges.append(criarBadge(item.analise.prioridade), criarBadge(item.analise.sentimento), criarBadge('SIMULADO'));
+      adicionarBadges(badges, item.analise.prioridade, item.analise.sentimento, 'SIMULADO');
       const titulo = document.createElement('h4');
       titulo.textContent = item.titulo;
       const meta = document.createElement('p');
@@ -126,7 +138,7 @@
       const artigo = document.createElement('article');
       artigo.className = 'workflow-item';
       const badges = document.createElement('div');
-      badges.append(criarBadge(item.status), criarBadge('SIMULADO'));
+      adicionarBadges(badges, item.status, 'SIMULADO');
       const titulo = document.createElement('h4');
       titulo.textContent = item.titulo;
       const meta = document.createElement('p');
@@ -139,7 +151,7 @@
       const artigo = document.createElement('article');
       artigo.className = 'workflow-item';
       const badges = document.createElement('div');
-      badges.append(criarBadge(item.status), criarBadge('SIMULADO'));
+      adicionarBadges(badges, item.status, 'SIMULADO');
       const titulo = document.createElement('h4');
       titulo.textContent = item.titulo;
       const motivo = document.createElement('p');
@@ -273,7 +285,7 @@
       const analise = classificador.classificarTexto({ texto: campo.value, curtidas: 27 });
       limpar(resultado);
       const badges = document.createElement('p');
-      badges.append(criarBadge(analise.sentimento), criarBadge(analise.prioridade), criarBadge('SIMULADO'));
+      adicionarBadges(badges, analise.sentimento, analise.prioridade, 'SIMULADO');
       const lista = document.createElement('dl');
       [
         ['Argumentos', analise.argumentos.join(', ')],
