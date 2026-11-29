@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração estática e simulada de uma prova de conceito de auditoria de segurança em APIs de delivery.">
+  <title>Demonstração de auditoria de segurança em delivery</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/replay.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="hero">
+    <div class="shell">
+      <p class="eyebrow">Demonstração pública estática • sem backend • dados SIMULADO</p>
+      <h1>Auditoria de segurança em API de delivery</h1>
+      <p class="hero-copy">
+        Uma vitrine navegável da prova de conceito: o laboratório compara uma implementação
+        intencionalmente vulnerável com uma implementação corrigida, usando apenas dados fictícios
+        executados no navegador.
+      </p>
+      <nav aria-label="Seções da demonstração">
+        <ul class="nav-list">
+          <li><a href="#provas">Provas</a></li>
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#verificacao">Verificação</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#privacidade">Privacidade</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="shell">
+    <section class="notice" aria-labelledby="fronteira-title">
+      <h2 id="fronteira-title">Fronteira da demonstração</h2>
+      <p>
+        Esta página é um recorte público e neutro. Todos os pedidos, lojas, pessoas usuárias,
+        credenciais e identificadores da simulação são fictícios e marcados como
+        <strong>SIMULADO</strong>. Nenhum sistema real foi acessado, auditado ou representado.
+      </p>
+    </section>
+
+    <section id="provas" aria-labelledby="provas-title">
+      <div class="section-heading">
+        <p class="eyebrow">O que a POC prova</p>
+        <h2 id="provas-title">Cinco evidências centrais</h2>
+      </div>
+      <ol class="proof-list">
+        <li>Um roteiro de auditoria orientado ao OWASP Top 10 pode ser executado de forma reproduzível em uma API Node.js controlada.</li>
+        <li>Acesso indevido a objetos de outro tenant é demonstrável com respostas HTTP comparáveis entre implementação vulnerável e segura.</li>
+        <li>Manipulação de preço pelo cliente é reproduzida no laboratório e bloqueada quando o total é recalculado no servidor.</li>
+        <li>Headers defensivos, validação de entrada e limites de payload produzem diferença observável de comportamento.</li>
+        <li>O pipeline gera evidências rastreáveis: testes, auditoria dinâmica, relatório estático e verificações de qualidade.</li>
+      </ol>
+    </section>
+
+    <section id="demo" class="demo-section" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <p class="eyebrow">Demo interativa • SIMULADO</p>
+        <h2 id="demo-title">Vulnerável versus corrigido no navegador</h2>
+        <p>
+          A camada abaixo reimplementa em JavaScript de navegador as regras observadas no laboratório
+          original. Ela não chama rede, não persiste dados e existe apenas para demonstrar o contraste
+          de comportamento.
+        </p>
+      </div>
+
+      <div class="scenario-panel" role="group" aria-label="Escolher cenário simulado">
+        <button type="button" data-scenario="crossTenant" aria-pressed="true">Leitura entre tenants</button>
+        <button type="button" data-scenario="pricePatch" aria-pressed="false">Manipulação de total</button>
+        <button type="button" data-scenario="storeListing" aria-pressed="false">Listagem de loja</button>
+        <button type="button" data-scenario="newOrder" aria-pressed="false">Novo pedido</button>
+        <button type="button" data-scenario="headers" aria-pressed="false">Headers defensivos</button>
+      </div>
+
+      <p id="scenario-description" class="scenario-description" aria-live="polite"></p>
+
+      <div class="comparison" aria-label="Comparação entre implementações simuladas">
+        <article class="implementation vulnerable">
+          <h3>Implementação vulnerável <span>SIMULADO</span></h3>
+          <dl>
+            <div><dt>HTTP</dt><dd id="vulnerable-status">—</dd></div>
+            <div><dt>Decisão</dt><dd id="vulnerable-decision">—</dd></div>
+          </dl>
+          <pre id="vulnerable-body" tabindex="0" aria-label="Resposta simulada vulnerável"></pre>
+        </article>
+        <article class="implementation secure">
+          <h3>Implementação corrigida <span>SIMULADO</span></h3>
+          <dl>
+            <div><dt>HTTP</dt><dd id="secure-status">—</dd></div>
+            <div><dt>Decisão</dt><dd id="secure-decision">—</dd></div>
+          </dl>
+          <pre id="secure-body" tabindex="0" aria-label="Resposta simulada corrigida"></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="verificacao" aria-labelledby="verificacao-title">
+      <div class="section-heading">
+        <p class="eyebrow">Números verificados nesta execução</p>
+        <h2 id="verificacao-title">Evidência reproduzível</h2>
+      </div>
+      <div class="metrics-grid">
+        <article class="metric-card">
+          <strong>9/9</strong>
+          <span>testes automatizados aprovados</span>
+        </article>
+        <article class="metric-card">
+          <strong>0</strong>
+          <span>vulnerabilidades conhecidas nas dependências da POC</span>
+        </article>
+        <article class="metric-card">
+          <strong>12/12</strong>
+          <span>checagens locais da vitrine aprovadas</span>
+        </article>
+        <article class="metric-card">
+          <strong>0</strong>
+          <span>recursos externos exigidos pela vitrine</span>
+        </article>
+      </div>
+
+      <h3>Replay de execução real</h3>
+      <p>
+        O texto abaixo é o replay da verificação executada nesta data no repositório da POC.
+        A mesma saída está disponível em <a href="assets/verify-replay.txt">assets/verify-replay.txt</a>.
+      </p>
+      <pre id="replay-output" class="terminal" tabindex="0" aria-label="Replay da verificação local">Carregando replay local…</pre>
+    </section>
+
+    <section id="stack" aria-labelledby="stack-title">
+      <div class="section-heading">
+        <p class="eyebrow">Stack</p>
+        <h2 id="stack-title">Tecnologias demonstradas</h2>
+      </div>
+      <ul class="stack-list">
+        <li>Node.js 24+ com <code>node:test</code>, HTTP nativo e scripts de auditoria.</li>
+        <li>API de laboratório em memória, separada em implementação vulnerável e implementação corrigida.</li>
+        <li>HTML, CSS e JavaScript estáticos para esta vitrine, sem framework, build ou dependência externa.</li>
+        <li>pnpm e GitHub Actions para reprodução e verificação contínua da POC original.</li>
+      </ul>
+    </section>
+
+    <section id="privacidade" class="privacy" aria-labelledby="privacidade-title">
+      <div class="section-heading">
+        <p class="eyebrow">Privacidade e uso público</p>
+        <h2 id="privacidade-title">Conteúdo apto para publicação</h2>
+      </div>
+      <p>
+        Este pacote foi preparado para ser copiado como unidade independente para um site estático
+        hospedado em subcaminho. Ele não contém nomes de pessoas ou organizações, condições comerciais,
+        textos ou links de origem, credenciais reais nem dados de contato.
+      </p>
+      <p>
+        A vitrine é deliberadamente limitada: serve para demonstrar método, evidência e contraste de
+        controles. Ela não é um relatório de auditoria de nenhum sistema real.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <p>Demonstração estática gerada para vitrine-v1. Conteúdo técnico fictício e verificável localmente.</p>
+    </div>
+  </footer>
+</body>
+</html>
