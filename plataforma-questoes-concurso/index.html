@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração estática de plataforma de questões com simulado, correção automática, histórico e liberação de acesso por evento.">
+  <title>Demonstração — Plataforma de Questões</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#demo">Pular para a demonstração</a>
+  <header class="hero">
+    <nav class="topbar" aria-label="Navegação da demonstração">
+      <span class="brand"><span aria-hidden="true">Q</span> Plataforma de Questões</span>
+      <a href="#verificacao">Verificação</a>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">Demonstração estática · dados simulados</p>
+      <h1>Simulados com correção automática e controle de acesso.</h1>
+      <p class="lead">Esta vitrine reproduz no navegador, sem backend e sem rede externa, o fluxo central de uma prova de conceito de plataforma de estudos.</p>
+      <a class="button button-primary" href="#demo">Experimentar a demo</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="prova-title">
+      <p class="eyebrow">O que a POC prova</p>
+      <h2 id="prova-title">Capacidades verificáveis</h2>
+      <div class="proof-grid">
+        <article>
+          <h3>Área autenticada</h3>
+          <p>Login por sessão e autorização por perfil foram implementados na POC real.</p>
+        </article>
+        <article>
+          <h3>Simulado por matéria</h3>
+          <p>Questões são selecionadas sem expor gabarito antes da submissão.</p>
+        </article>
+        <article>
+          <h3>Correção no servidor</h3>
+          <p>Pontuação, acertos e gabarito comentado são calculados e persistidos no backend.</p>
+        </article>
+        <article>
+          <h3>Histórico de desempenho</h3>
+          <p>Tentativas finalizadas conservam matéria, data, acertos e percentual.</p>
+        </article>
+        <article>
+          <h3>Webhook assinado</h3>
+          <p>Compra aprovada libera acesso; reembolso ou chargeback bloqueia, com idempotência.</p>
+        </article>
+        <article>
+          <h3>Painel administrativo</h3>
+          <p>Matérias, questões, importação CSV e situação de alunos são gerenciáveis.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="demo" class="section demo-section" aria-labelledby="demo-title">
+      <div class="demo-heading">
+        <div>
+          <p class="eyebrow">SIMULADO · nenhum dado real</p>
+          <h2 id="demo-title">Fluxo interativo no navegador</h2>
+          <p>Responda às questões artificiais e veja a correção comentada. A camada abaixo é totalmente local e simulada.</p>
+        </div>
+        <span class="access-badge" data-access-badge>SIMULADO: acesso bloqueado</span>
+      </div>
+
+      <div class="demo-grid">
+        <article class="panel" aria-labelledby="access-title">
+          <h3 id="access-title">Simulação de eventos de acesso</h3>
+          <p>Os botões representam eventos de compra e reembolso. Na POC real, o endpoint exige assinatura HMAC e registra idempotência.</p>
+          <div class="actions">
+            <button class="button button-primary" type="button" data-event-purchase>Simular compra aprovada</button>
+            <button class="button button-danger" type="button" data-event-refund>Simular reembolso</button>
+          </div>
+          <ol class="event-log" data-event-log aria-live="polite"></ol>
+        </article>
+
+        <article class="panel" aria-labelledby="quiz-panel-title">
+          <h3 id="quiz-panel-title">Simulado de exemplo</h3>
+          <div data-quiz-start>
+            <p>Quatro questões artificiais sobre matemática, português e organização de estudos.</p>
+            <button class="button button-primary" type="button" data-start-quiz disabled>Iniciar simulado simulado</button>
+            <p class="hint">Libere o acesso simulado para iniciar.</p>
+          </div>
+          <div data-quiz-box hidden>
+            <div class="quiz-status">
+              <span data-quiz-position></span>
+              <progress data-quiz-progress value="0" max="4">0%</progress>
+            </div>
+            <div data-question-box></div>
+            <p class="error" role="alert" data-quiz-error hidden></p>
+            <div class="actions">
+              <button class="button button-secondary" type="button" data-previous>Anterior</button>
+              <button class="button button-primary" type="button" data-next>Próxima</button>
+              <button class="button button-primary" type="button" data-finish hidden>Corrigir simulado</button>
+            </div>
+          </div>
+          <div data-result-box hidden>
+            <div class="score"><strong data-score></strong><span data-score-summary></span></div>
+            <div data-review-list></div>
+            <button class="button button-secondary" type="button" data-restart>Refazer demonstração</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="historico-title">
+      <p class="eyebrow">SIMULADO</p>
+      <h2 id="historico-title">Histórico local desta demonstração</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Hora</th>
+              <th scope="col">Acertos</th>
+              <th scope="col">Pontuação</th>
+            </tr>
+          </thead>
+          <tbody data-history-body>
+            <tr><td colspan="3">Nenhum simulado concluído nesta sessão estática.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="verificacao" class="section verification" aria-labelledby="verificacao-title">
+      <p class="eyebrow">Verificação executada</p>
+      <h2 id="verificacao-title">Números da POC real</h2>
+      <div class="metrics">
+        <article><strong>18/18</strong><span>testes automatizados de API passando</span></article>
+        <article><strong>8/8</strong><span>checagens end-to-end de API aprovadas</span></article>
+        <article><strong>6/6</strong><span>checagens em navegador real aprovadas</span></article>
+        <article><strong>0</strong><span>dependências externas de runtime</span></article>
+      </div>
+      <p>Esses números referem-se à execução verificável da POC completa. Esta vitrine é uma camada estática e não substitui essas evidências.</p>
+    </section>
+
+    <section class="section" aria-labelledby="stack-title">
+      <p class="eyebrow">Stack</p>
+      <h2 id="stack-title">Tecnologias da POC</h2>
+      <ul class="stack-list">
+        <li>Node.js 26 com HTTP, SQLite embutido, criptografia e testes nativos</li>
+        <li>HTML, CSS e JavaScript sem dependências externas de runtime</li>
+        <li>Sessão HttpOnly, validação na fronteira, autorização por perfil e HMAC-SHA256</li>
+        <li>SQLite local para persistência da prova de conceito</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Demonstração pública estática. Todos os dados são artificiais e marcados como simulados.</p>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
