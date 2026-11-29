@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração pública e estática de uma POC de inteligência editorial, monitoramento de canais e clipping com dados simulados.">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/css/vitrine.css">
+  <script src="./assets/js/classificador-real.js" defer></script>
+  <script src="./assets/js/dados-demo.js" defer></script>
+  <script src="./assets/js/vitrine.js" defer></script>
+  <title>Central de inteligência editorial e clipping — demonstração</title>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="hero shell">
+    <div class="hero-panel">
+      <div>
+        <p class="eyebrow">Demonstração pública estática · sem backend</p>
+        <h1>Central de inteligência editorial e clipping</h1>
+        <p class="lede">Uma prova de conceito executável que transforma menções, comentários e pautas em diagnósticos priorizados, adaptações editoriais, fila controlada por aprovação humana e artefatos verificáveis.</p>
+        <div class="hero-actions">
+          <a class="button" href="#demo">Explorar a demonstração</a>
+          <a class="button secondary" href="#verificacao">Ver números de verificação</a>
+        </div>
+      </div>
+      <strong class="simulation-seal">SIMULADO</strong>
+    </div>
+  </header>
+
+  <main id="conteudo" class="shell">
+    <section aria-labelledby="provas-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Escopo demonstrado</p>
+          <h2 id="provas-title">O que a POC prova</h2>
+        </div>
+        <p>Cada item abaixo foi exercido pela pipeline real; os dados exibidos nesta página são uma camada pública simulada e sanitizada.</p>
+      </div>
+      <div class="proof-grid">
+        <article class="card">
+          <h3>Pipeline ponta a ponta</h3>
+          <p>Um comando local transforma entradas estruturadas em painel, relatórios, payloads, CRM e manifesto com hashes.</p>
+        </article>
+        <article class="card">
+          <h3>Classificação substituível por IA</h3>
+          <p>Comentários e menções recebem sentimento, prioridade, argumentos e diagnóstico por uma fronteira determinística substituível por provedor de IA.</p>
+        </article>
+        <article class="card">
+          <h3>Radar de 12 canais</h3>
+          <p>Doze fontes são consolidadas e priorizadas para destacar risco reputacional, dúvidas recorrentes e oportunidades de amplificação.</p>
+        </article>
+        <article class="card">
+          <h3>Aprovação humana obrigatória</h3>
+          <p>O escalonamento editorial só agenda conteúdo com confirmação humana explícita; itens pendentes permanecem retidos.</p>
+        </article>
+        <article class="card">
+          <h3>Clipping e CRM rastreáveis</h3>
+          <p>Menções viram registros operacionais e clipping consolidado, com evidências estimadas rotuladas e exportação em formatos locais.</p>
+        </article>
+        <article class="card">
+          <h3>Verificação reproduzível</h3>
+          <p>A execução real foi repetida agora, com testes, validação de artefatos, auditoria de dependências e saída registrada nesta página.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Demonstração interativa</p>
+          <h2 id="demo-title">Painel operacional com dados simulados</h2>
+        </div>
+        <p>Nenhuma chamada de rede é feita. Os números e textos abaixo foram embutidos no navegador e marcados como simulação.</p>
+      </div>
+
+      <div class="demo-layout">
+        <section class="demo-panel" aria-labelledby="metricas-title">
+          <h3 id="metricas-title">Métricas consolidadas</h3>
+          <p class="muted">Período <span id="periodo-demo">simulado</span> · competência <span id="competencia-demo">simulada</span></p>
+          <div id="metricas-demo" class="metrics-grid" aria-live="polite"></div>
+        </section>
+
+        <div class="split">
+          <section class="demo-panel" aria-labelledby="sentimento-title">
+            <h3 id="sentimento-title">Sentimento dos comentários</h3>
+            <div id="sentimento-demo"></div>
+          </section>
+          <section class="demo-panel" aria-labelledby="alertas-title">
+            <h3 id="alertas-title">Alertas simulados</h3>
+            <div id="alertas-demo" class="alert-list"></div>
+          </section>
+        </div>
+
+        <section class="demo-panel" aria-labelledby="radar-title">
+          <h3 id="radar-title">Radar priorizado</h3>
+          <p class="muted">As fontes foram anonimizadas como “Fonte local NN”. As referências são identificadores de demonstração, não links reais.</p>
+          <div id="radar-demo" class="radar-list"></div>
+        </section>
+
+        <section class="demo-panel" aria-labelledby="classificador-title">
+          <h3 id="classificador-title">Classificador executado no navegador</h3>
+          <p class="muted">A heurística abaixo reproduz a mesma regra determinística usada pela POC. Ela não chama IA externa e serve como fronteira substituível.</p>
+          <div class="classifier-grid">
+            <form id="classificador-form">
+              <label for="texto-classificador">Texto simulado para classificar</label>
+              <textarea id="texto-classificador" name="texto">Urgente: moradores dizem que o problema continua e pedem resposta oficial hoje.</textarea>
+              <p class="input-help">Escolha um exemplo ou edite o texto. Nenhum dado sai do navegador.</p>
+              <div class="example-row" aria-label="Exemplos simulados">
+                <button class="chip" type="button" data-exemplo="Excelente iniciativa, finalmente uma explicação clara sobre o projeto.">Elogio claro</button>
+                <button class="chip" type="button" data-exemplo="Estou confuso. O link abre uma matéria, mas não diz onde enviar documentos.">Dúvida documental</button>
+                <button class="chip" type="button" data-exemplo="Péssimo, isso parece propaganda e não responde a reclamação sobre o atendimento.">Crítica ao atendimento</button>
+              </div>
+              <button class="button" type="submit">Classificar localmente</button>
+            </form>
+            <div id="classificador-resultado" class="result-box" aria-live="polite">
+              <p>Envie o texto para ver sentimento, prioridade, argumentos e diagnóstico.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="demo-panel" aria-labelledby="aprovacao-title">
+          <h3 id="aprovacao-title">Distribuição condicionada a aprovação humana</h3>
+          <div class="split">
+            <div>
+              <h4>Agendamentos simulados após “OK”</h4>
+              <div id="agendados-demo" class="workflow-list"></div>
+            </div>
+            <div>
+              <h4>Retenção sem aprovação</h4>
+              <div id="retidos-demo" class="workflow-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="demo-panel" aria-labelledby="editorial-title">
+          <h3 id="editorial-title">Uma pauta adaptada em três linguagens</h3>
+          <div id="editorial-demo" class="editorial-grid"></div>
+        </section>
+
+        <section aria-labelledby="replay-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Replay fiel</p>
+              <h3 id="replay-title">Execução real da POC repetida agora</h3>
+            </div>
+            <p>O terminal abaixo reproduz os comandos e saídas capturados nesta máquina em <span id="data-execucao"></span>.</p>
+          </div>
+          <div class="terminal-card">
+            <div class="terminal-toolbar">
+              <strong>terminal — verificação local</strong>
+              <button id="replay-button" class="button" type="button">Repetir replay</button>
+            </div>
+            <pre id="terminal-replay" tabindex="0" aria-label="Saída da execução real da POC"></pre>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="verificacao" aria-labelledby="verificacao-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Verificação executada</p>
+          <h2 id="verificacao-title">Números e artefatos</h2>
+        </div>
+        <p>Os valores vêm do manifesto gerado pela execução real e dos comandos de verificação capturados nesta sessão.</p>
+      </div>
+      <div class="stack-grid">
+        <article class="card">
+          <h3>Stack</h3>
+          <p>Node.js, JavaScript, HTML semântico, CSS moderno, PDFKit, testes nativos Node, pnpm e GitHub Actions.</p>
+        </article>
+        <article class="card">
+          <h3>Execução</h3>
+          <p id="resumo-execucao">Carregando números da execução.</p>
+        </article>
+        <article class="card">
+          <h3>Publicação</h3>
+          <p>Arquivos estáticos com caminhos relativos, prontos para copiar a pasta <code>vitrine/</code> para um repositório público servido por GitHub Pages em subcaminho.</p>
+        </article>
+      </div>
+      <div class="table-wrap artifacts-table">
+        <table>
+          <caption>Artefatos gerados pela pipeline real</caption>
+          <thead>
+            <tr><th>Artefato</th><th>Bytes</th><th>SHA-256</th></tr>
+          </thead>
+          <tbody id="artefatos-demo"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="limites-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Limites honestos</p>
+          <h2 id="limites-title">O que permanece simulado</h2>
+        </div>
+      </div>
+      <div id="limites-demo" class="privacy-grid"></div>
+    </section>
+
+    <section aria-labelledby="privacidade-title">
+      <div class="notice">
+        <h2 id="privacidade-title">Privacidade da vitrine</h2>
+        <p>Esta página omite identidades, organizações, valores comerciais, prazos comerciais, propostas, vagas, credenciais, tokens, e-mails e telefones. As fontes são rotuladas genericamente, as referências não apontam para publicações reais e todos os dados operacionais exibidos carregam a marcação <strong>SIMULADO</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer-note">
+    <p>Demonstração estática para avaliação técnica. Funciona sem backend e sem dependência de rede externa.</p>
+  </footer>
+
+  <noscript>
+    <div class="shell notice"><p>Ative JavaScript para visualizar a camada interativa da demonstração. O conteúdo continua estático e nenhum dado externo é carregado.</p></div>
+  </noscript>
+</body>
+</html>

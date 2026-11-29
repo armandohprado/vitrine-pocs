@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração estática e simulada de uma prova de integração de pedidos com trilha de eventos auditável.">
+  <title>Orquestração auditável de pedidos — vitrine estática</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./replay-data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">Demonstração pública • dados <strong>SIMULADO</strong></p>
+      <h1>Orquestração auditável de pedidos para operação de delivery</h1>
+      <p class="hero__lead">
+        Recorte estático de uma prova de conceito de integração: o navegador executa um replay
+        fiel de uma verificação local real, sem backend, sem chamadas externas e sem dados comerciais.
+      </p>
+      <dl class="hero-metrics" aria-label="Resumo da verificação">
+        <div>
+          <dt>Testes</dt>
+          <dd><span data-testes-aprovados>18</span>/<span data-testes-total>18</span></dd>
+        </div>
+        <div>
+          <dt>Eventos únicos</dt>
+          <dd data-eventos-total>11</dd>
+        </div>
+        <div>
+          <dt>Harness</dt>
+          <dd><span data-duracao-harness>81</span> ms</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="section" id="provas" aria-labelledby="provas-titulo">
+      <div class="section-heading">
+        <p class="eyebrow">O que esta prova demonstra</p>
+        <h2 id="provas-titulo">Método executável, não apenas descrição</h2>
+      </div>
+      <ul class="proof-list">
+        <li>Autenticação local por credenciais fictícias, com segredos fora da trilha pública.</li>
+        <li>Recebimento de eventos por polling, ordenação cronológica e confirmação com ACK.</li>
+        <li>Descarte de evento duplicado sem perder o primeiro evento válido.</li>
+        <li>Ciclo de pedido aprovado ponta a ponta: confirmado, preparo, pronto, despacho e conclusão.</li>
+        <li>Cancelamento com motivo válido e evidência estruturada em JSON e Markdown.</li>
+      </ul>
+    </section>
+
+    <section class="section demo-section" aria-labelledby="demo-titulo">
+      <div class="section-heading">
+        <p class="eyebrow">Demonstração interativa</p>
+        <h2 id="demo-titulo">Replay da execução de referência</h2>
+        <p>
+          A trilha abaixo preserva a ordem, os tipos, as mensagens e os deltas de tempo da execução
+          local realizada em <time datetime="2026-11-29T01:18:11.652Z">29/11/2026, 01:18:11 UTC</time>.
+          O ritmo de exibição é reduzido para leitura; os dados exibidos são <strong>SIMULADO</strong>.
+        </p>
+      </div>
+
+      <div class="demo-panel">
+        <div class="demo-toolbar">
+          <button id="iniciar-replay" type="button">Iniciar replay</button>
+          <button id="mostrar-trilha" type="button" class="button-secondary">Mostrar trilha completa</button>
+          <span class="simulated-badge">SIMULADO</span>
+        </div>
+        <div class="progress-shell" aria-hidden="true">
+          <span id="replay-progress" class="progress-bar"></span>
+        </div>
+        <p id="status-replay" class="status" aria-live="polite">Replay pronto para iniciar.</p>
+        <ol id="timeline" class="timeline" aria-label="Trilha cronológica do replay"></ol>
+      </div>
+    </section>
+
+    <section class="section grid-two" aria-label="Stack e verificação">
+      <article class="card">
+        <h2>Stack da prova</h2>
+        <ul class="compact-list">
+          <li>Node.js 22+ com APIs nativas de teste, HTTP e sistema de arquivos.</li>
+          <li>pnpm para instalação reproduzível das dependências do projeto.</li>
+          <li>Simulador local de API e harness executável de integração.</li>
+          <li>HTML, CSS e JavaScript sem framework nesta vitrine pública.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Números verificados agora</h2>
+        <dl class="verification-list">
+          <div><dt>Execução de referência</dt><dd>2026-11-29T01:18:11.652Z</dd></div>
+          <div><dt>Veredito do harness</dt><dd><strong>passed</strong></dd></div>
+          <div><dt>Cenários aprovados</dt><dd><span data-cenarios-aprovados>2</span>/<span data-cenarios-total>2</span></dd></div>
+          <div><dt>Eventos únicos processados</dt><dd data-eventos-unicos>11</dd></div>
+          <div><dt>Duplicados descartados</dt><dd data-duplicados>1</dd></div>
+          <div><dt>Eventos confirmados com ACK</dt><dd data-acks>11</dd></div>
+          <div><dt>Ordenação por createdAt</dt><dd>sim</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="limites-titulo">
+      <div class="section-heading">
+        <p class="eyebrow">Fronteira da demonstração</p>
+        <h2 id="limites-titulo">O que este recorte não afirma</h2>
+      </div>
+      <div class="notice">
+        <p>
+          Esta vitrine não representa certificação oficial, não acessa ambiente externo e não integra
+          nenhum sistema real. Ela demonstra método de verificação, rastreabilidade e disciplina de
+          evidências usando uma camada simulada embutida no navegador.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Artefato estático preparado para publicação em subcaminho de páginas estáticas. Sem cookies, analytics ou coleta de dados.</p>
+  </footer>
+</body>
+</html>
