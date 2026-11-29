@@ -49,13 +49,13 @@ function show(selector, visible) {
   $(selector).hidden = !visible;
 }
 
-function setAccess(access) {
+function setAccess(access, hintText) {
   state.access = access;
   const badge = $('[data-access-badge]');
   badge.textContent = access === 'active' ? 'SIMULADO: acesso ativo' : 'SIMULADO: acesso bloqueado';
   badge.classList.toggle('is-active', access === 'active');
   $('[data-start-quiz]').disabled = access !== 'active';
-  $('.hint').textContent = access === 'active' ? 'Acesso simulado liberado.' : 'Libere o acesso simulado para iniciar.';
+  $('.hint').textContent = hintText || (access === 'active' ? 'Acesso simulado liberado.' : 'Libere o acesso simulado para iniciar.');
 }
 
 function addEventLog(type, description) {
@@ -81,8 +81,16 @@ $('[data-event-purchase]').addEventListener('click', () => {
 });
 
 $('[data-event-refund]').addEventListener('click', () => {
-  setAccess('blocked');
-  addEventLog('refund SIMULADO', 'acesso bloqueado na camada local da vitrine');
+  const quizInProgress = !$('[data-quiz-box]').hidden;
+  setAccess('blocked', quizInProgress ? 'Acesso bloqueado; a tentativa em andamento foi interrompida.' : undefined);
+  if (quizInProgress) {
+    state.answers = {};
+    state.index = 0;
+    show('[data-quiz-box]', false);
+    show('[data-result-box]', false);
+    show('[data-quiz-start]', true);
+  }
+  addEventLog('refund SIMULADO', quizInProgress ? 'acesso bloqueado; sessão simulada encerrada antes da correção' : 'acesso bloqueado na camada local da vitrine');
 });
 
 $('[data-start-quiz]').addEventListener('click', () => {
