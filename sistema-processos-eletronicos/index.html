@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração pública e estática de uma prova de conceito para gestão eletrônica de processos administrativos.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Gestão eletrônica de processos — demonstração pública</title>
+  <link rel="stylesheet" href="./estilos.css">
+  <script src="./dados-simulados.js" defer></script>
+  <script src="./motor-simulado.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar" aria-label="Navegação da vitrine">
+      <a href="#provas">Provas</a>
+      <a href="#demonstracao">Demonstração</a>
+      <a href="#stack">Stack e verificação</a>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">Vitrine técnica pública</p>
+      <h1>Gestão eletrônica de processos administrativos</h1>
+      <p class="hero-lead">Demonstração estática de uma POC executável: autuação, documentos, assinatura simples, tramitação entre setores, pesquisa, conclusão e arquivamento.</p>
+      <p class="simulated-banner"><strong>SIMULADO:</strong> todos os registros desta página são fictícios, embutidos no navegador e servem apenas para demonstração. Nenhum backend é chamado.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="provas" aria-labelledby="provas-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Resultado comprovado</p>
+          <h2 id="provas-title">O que a POC prova</h2>
+        </div>
+      </div>
+      <ol class="proof-list">
+        <li>Processos administrativos recebem numeração única, interessado, assunto, prazo, setor atual e situação.</li>
+        <li>Documentos nascem de modelos padronizados, podem ser editados, versionados e assinados eletronicamente de forma simples com hash SHA-256.</li>
+        <li>A tramitação entre setores controla envio, recebimento obrigatório, prazo e histórico completo das movimentações.</li>
+        <li>O painel operacional separa processos pendentes, recebidos, concluídos e arquivados, com pesquisa combinada.</li>
+        <li>A implementação real possui autenticação, autorização por perfil, proteção CSRF, validação de anexos e trilha de auditoria verificadas por testes automatizados.</li>
+      </ol>
+    </section>
+
+    <section class="section demo-section" id="demonstracao" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Demonstração navegável</p>
+          <h2 id="demo-title">Fluxo operacional simulado</h2>
+          <p>Use os controles abaixo para autuar, gerar e assinar documento, tramitar, receber, concluir e arquivar um processo. Tudo acontece localmente na memória desta página.</p>
+        </div>
+        <button type="button" id="reiniciar-demo" class="secondary-button">Reiniciar simulação</button>
+      </div>
+
+      <div class="demo-notice" role="note">
+        <strong>Dados SIMULADOS.</strong> Nomes de setores, documentos e interessados são neutros e fictícios. Nenhuma informação comercial ou operacional real está presente.
+      </div>
+
+      <div class="metric-grid" id="painel-metricas" aria-label="Indicadores do painel simulado"></div>
+
+      <div class="demo-grid">
+        <div class="card process-sidebar" aria-labelledby="lista-title">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">Caixa de entrada</p>
+              <h3 id="lista-title">Processos</h3>
+            </div>
+          </div>
+
+          <form id="form-pesquisa" class="filter-grid" aria-label="Pesquisa de processos simulados">
+            <div class="field">
+              <label for="filtro-numero">Número</label>
+              <input id="filtro-numero" name="numero" type="search" autocomplete="off" placeholder="2026-">
+            </div>
+            <div class="field">
+              <label for="filtro-assunto">Assunto ou interessado</label>
+              <input id="filtro-assunto" name="assunto" type="search" autocomplete="off" placeholder="termo fictício">
+            </div>
+            <div class="field">
+              <label for="filtro-caixa">Situação</label>
+              <select id="filtro-caixa" name="caixa">
+                <option value="">todas</option>
+                <option value="pendente">pendentes</option>
+                <option value="recebido">recebidos</option>
+                <option value="concluido">concluídos</option>
+                <option value="arquivado">arquivados</option>
+              </select>
+            </div>
+            <button type="submit" class="primary-button">Pesquisar</button>
+          </form>
+
+          <div id="lista-processos" class="process-list" role="list"></div>
+
+          <details class="new-process-box">
+            <summary>Autuar novo processo simulado</summary>
+            <form id="form-autuacao" class="stack-form">
+              <div class="field">
+                <label for="novo-interessado">Interessado fictício</label>
+                <input id="novo-interessado" name="interested" required minlength="2" maxlength="160" value="Interessado demonstrativo">
+              </div>
+              <div class="field">
+                <label for="novo-assunto">Assunto fictício</label>
+                <input id="novo-assunto" name="subject" required minlength="3" maxlength="160" value="Análise de requerimento administrativo">
+              </div>
+              <div class="field">
+                <label for="nova-descricao">Descrição</label>
+                <textarea id="nova-descricao" name="description" rows="3" maxlength="4000">Registro fictício para demonstração da autuação.</textarea>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="novo-setor">Setor inicial</label>
+                  <select id="novo-setor" name="sectorId" required></select>
+                </div>
+                <div class="field">
+                  <label for="novo-prazo">Prazo</label>
+                  <input id="novo-prazo" name="dueDate" type="date" required>
+                </div>
+              </div>
+              <button type="submit" class="primary-button">Autuar processo</button>
+            </form>
+          </details>
+        </div>
+
+        <article class="card detail-card" id="detalhe-processo" aria-live="polite" aria-labelledby="detalhe-title">
+          <noscript>
+            <h3>Demonstração indisponível sem JavaScript</h3>
+            <p>O resumo da solução permanece legível nesta página, mas a simulação interativa exige JavaScript local. Nenhum script externo é carregado.</p>
+          </noscript>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Execução verificável</p>
+          <h2 id="stack-title">Stack e números de verificação</h2>
+        </div>
+      </div>
+      <div class="stack-grid">
+        <article class="card">
+          <h3>Stack da POC verificada</h3>
+          <ul class="compact-list">
+            <li>Node.js 26, Express e SQLite nativo no backend da POC real.</li>
+            <li>React 19, TypeScript e Vite no frontend da POC real.</li>
+            <li>Testes de API com <code>node:test</code> e testes de interface com Vitest/jsdom.</li>
+            <li>Esta vitrine usa somente HTML, CSS e JavaScript estáticos, sem dependências nem rede externa.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Verificações executadas em 29/11/2026</h3>
+          <ul class="compact-list">
+            <li>Backend: <strong>3/3</strong> testes passando.</li>
+            <li>Frontend: <strong>5/5</strong> testes passando em 2 arquivos.</li>
+            <li>Build TypeScript/Vite: <strong>74 módulos</strong> transformados sem erro.</li>
+            <li>Vitrine estática: <strong>38/38</strong> checagens automatizadas de arquivos, caminhos relativos, ausência de rede externa, privacidade e fluxo simulado passando.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Demonstração técnica estática. Conteúdo fictício, sem dados de clientes, pessoas, empresas, propostas comerciais, credenciais ou links de origem.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração estática e simulada de auditoria de integrações de pagamento, com webhooks, idempotência, split e conciliação.">
+  <title>Vitrine técnica — auditoria de pagamentos</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="simulation-banner" role="note">
+    <strong>SIMULADO</strong> — demonstração estática com dados fictícios, sem backend, sem chamada externa e sem credenciais.
+  </div>
+
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Vitrine técnica estática</p>
+      <h1>Auditoria de integrações de pagamento</h1>
+      <p class="header-copy">Explore uma execução local no navegador que demonstra como contratos, webhooks, idempotência, estados financeiros, split e conciliação podem ser auditados com evidência.</p>
+    </div>
+    <div class="header-card" role="group" aria-label="Fronteira da demonstração">
+      <span class="status-pill">modo simulado</span>
+      <dl>
+        <div><dt>Backend</dt><dd>ausente</dd></div>
+        <div><dt>Rede externa</dt><dd>não usada</dd></div>
+        <div><dt>Dados</dt><dd>fictícios</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="proof-panel" aria-labelledby="proof-title">
+      <div class="card proof-card">
+        <h2 id="proof-title">O que esta demonstração prova</h2>
+        <ul class="proof-list">
+          <li>Contrato único de cobrança isolando adaptadores de gateway.</li>
+          <li>Webhook autenticado por HMAC e rejeição de assinatura inválida na lógica auditada.</li>
+          <li>Idempotência por identificador de evento, sem mutação duplicada.</li>
+          <li>Máquina de estados que impede regressão por evento atrasado ou fora de ordem.</li>
+          <li>Split percentual, trilha de eventos e conciliação diária verificáveis.</li>
+        </ul>
+      </div>
+      <div class="card verification-card" role="region" aria-labelledby="verification-title">
+        <h2 id="verification-title">Números verificados agora</h2>
+        <dl class="metric-list">
+          <div><dt>Testes da POC</dt><dd data-metric="testes">—</dd></div>
+          <div><dt>Cenário no navegador</dt><dd data-metric="cenario">—</dd></div>
+          <div><dt>Violações axe</dt><dd data-metric="axe">—</dd></div>
+          <div><dt>Artefatos externos</dt><dd data-metric="externos">—</dd></div>
+          <div><dt>Verificação</dt><dd data-metric="quando">—</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <section class="card form-card" aria-labelledby="form-title">
+        <h2 id="form-title">Executar demonstração</h2>
+        <p>Os campos aceitam apenas referências opacas e fictícias. Não insira dados reais, cartão ou credenciais.</p>
+        <form id="payment-form">
+          <label for="gateway">Gateway simulado</label>
+          <select id="gateway" name="gateway">
+            <option value="alfa">Gateway Alfa simulado</option>
+            <option value="beta">Gateway Beta simulado</option>
+          </select>
+
+          <label for="method">Método</label>
+          <select id="method" name="method">
+            <option value="pix">PIX fictício</option>
+            <option value="card">Cartão tokenizado fictício</option>
+            <option value="subscription">Assinatura recorrente fictícia</option>
+          </select>
+
+          <label for="amount">Valor fictício em reais</label>
+          <input id="amount" name="amount" type="number" min="1" step="0.01" value="99.00" required>
+
+          <label for="customer-reference">Referência fictícia da operação</label>
+          <input id="customer-reference" name="customerReference" type="text" value="operacao-demo-local" minlength="3" maxlength="80" required>
+
+          <label for="outcome">Resultado simulado</label>
+          <select id="outcome" name="outcome">
+            <option value="approved">Aprovado</option>
+            <option value="rejected">Recusado</option>
+            <option value="canceled">Cancelado</option>
+          </select>
+
+          <button type="submit" id="run-button">Executar cenário simulado</button>
+          <button type="button" id="risk-button" class="secondary-button">Executar ensaio de riscos</button>
+        </form>
+      </section>
+
+      <section class="card result-card" aria-labelledby="result-title">
+        <div class="section-heading">
+          <h2 id="result-title">Painel financeiro</h2>
+          <span id="payment-status" class="status-pill status-pending">aguardando</span>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <h3>Nenhum cenário executado ainda</h3>
+          <p>Use o formulário ao lado. Todo processamento ocorre neste navegador e desaparece ao recarregar a página.</p>
+        </div>
+        <div id="result-content" hidden>
+          <dl class="summary-list">
+            <div><dt>Pagamento fictício</dt><dd id="payment-id">—</dd></div>
+            <div><dt>Valor fictício</dt><dd id="payment-amount">—</dd></div>
+            <div><dt>Split plataforma</dt><dd id="split-platform">—</dd></div>
+            <div><dt>Split recebedor</dt><dd id="split-receiver">—</dd></div>
+            <div><dt>Último processamento</dt><dd id="webhook-outcome">—</dd></div>
+          </dl>
+          <h3>Trilha de eventos</h3>
+          <ol id="event-history" class="event-history"></ol>
+        </div>
+        <div class="feedback-region">
+          <p id="status-message" role="status">Pronto para executar um cenário simulado.</p>
+          <p id="error-message" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <section class="card reconciliation-card" aria-labelledby="reconciliation-title">
+        <div class="section-heading">
+          <h2 id="reconciliation-title">Conciliação diária simulada</h2>
+          <button type="button" id="refresh-reconciliation" class="secondary-button">Atualizar conciliação</button>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela de conciliação diária com rolagem horizontal">
+          <table>
+            <thead>
+              <tr><th>Pagamento</th><th>Status interno</th><th>Status gateway</th><th>Eventos</th><th>Conciliação</th></tr>
+            </thead>
+            <tbody id="reconciliation-body">
+              <tr><td colspan="5">Nenhum dado até a primeira execução.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card stack-card" aria-labelledby="stack-title">
+        <h2 id="stack-title">Stack e fronteira</h2>
+        <ul class="stack-list">
+          <li>HTML semântico, CSS moderno e JavaScript sem framework.</li>
+          <li>Lógica de domínio portada da POC: estados, validação, idempotência, split e conciliação.</li>
+          <li>HMAC SHA-256 calculado com Web Crypto do navegador usando chaves públicas de demonstração, sem proteger credencial real.</li>
+          <li>Verificação local com Node.js e Edge headless/CDP; nenhum serviço externo é necessário para abrir esta página.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <p>Esta vitrine prova método de auditoria em ambiente simulado; não representa operação real, homologação ou prontidão para produção.</p>
+  </footer>
+
+  <script src="./dados-verificacao.js" defer></script>
+  <script src="./simulador.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
