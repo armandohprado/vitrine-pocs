@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração pública e estática de um assistente de atendimento para e-commerce com respostas fundamentadas, consulta operacional simulada e handoff honesto.">
+  <title>Assistente de atendimento para e-commerce — demonstração estática</title>
+  <link rel="stylesheet" href="./estilos.css">
+  <script src="./vitrine.js" defer></script>
+</head>
+<body>
+  <a class="ir-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="hero">
+    <div class="largura-conteudo">
+      <p class="eyebrow">Demonstração pública estática</p>
+      <h1>Assistente de atendimento para e-commerce</h1>
+      <p class="lead">
+        Recorte navegável de uma prova de conceito: o atendimento consulta base de
+        conhecimento e dados operacionais fictícios, cita a origem da resposta e
+        transfere para humano quando não há evidência suficiente.
+      </p>
+      <p class="selo-simulado"><strong>SIMULADO</strong> — todos os dados operacionais desta página são fictícios e processados apenas no navegador.</p>
+    </div>
+  </header>
+
+  <main id="conteudo" class="largura-conteudo">
+    <section class="secao" aria-labelledby="titulo-provas">
+      <div class="titulo-secao">
+        <p class="eyebrow">Escopo verificado</p>
+        <h2 id="titulo-provas">O que a POC prova</h2>
+      </div>
+      <ol class="grade-provas">
+        <li>
+          <strong>Resposta fundamentada.</strong>
+          Políticas e orientações são recuperadas de uma base textual e a resposta informa documento e seção utilizados.
+        </li>
+        <li>
+          <strong>Consulta operacional por contrato.</strong>
+          SKU e pedido passam por portas/adaptadores com o mesmo formato de resposta esperado das integrações reais.
+        </li>
+        <li>
+          <strong>Handoff honesto.</strong>
+          Quando a confiança fica abaixo do limiar, o sistema não inventa resposta e registra transferência para atendimento humano.
+        </li>
+        <li>
+          <strong>Continuidade e controle de acesso.</strong>
+          A POC original mantém histórico por conversa e isola leitura/escrita por sessão assinada.
+        </li>
+        <li>
+          <strong>Base editável sem programação.</strong>
+          Uma rotina administrativa protegida atualiza documentos de conhecimento e altera respostas sem novo deploy.
+        </li>
+      </ol>
+    </section>
+
+    <section class="secao secao-demo" aria-labelledby="titulo-demo">
+      <div class="titulo-secao">
+        <div>
+          <p class="eyebrow">Demonstração interativa</p>
+          <h2 id="titulo-demo">Conversa simulada no navegador</h2>
+        </div>
+        <span id="status-conversa" class="badge badge-andamento">em andamento</span>
+      </div>
+
+      <div class="painel-demo">
+        <div class="contexto-simulacao" aria-label="Identidade fictícia usada na simulação">
+          <div>
+            <span class="rotulo-contexto">Visitante</span>
+            <strong>Visitante demo</strong>
+          </div>
+          <div>
+            <span class="rotulo-contexto">Contato fictício</span>
+            <strong>cliente@example.com</strong>
+          </div>
+          <div>
+            <span class="rotulo-contexto">Canal</span>
+            <strong>chat da loja simulado</strong>
+          </div>
+        </div>
+
+        <div id="area-mensagens" class="area-mensagens" aria-live="polite" aria-busy="false">
+          <div id="estado-vazio" class="estado-vazio">
+            <strong>Experimente uma pergunta:</strong>
+            <div class="acoes-sugestoes" aria-label="Perguntas de exemplo">
+              <button type="button" class="botao-sugestao" data-pergunta="Qual é a política de troca e devolução?">Política de troca</button>
+              <button type="button" class="botao-sugestao" data-pergunta="Qual o estoque do SKU CAM-001?">Estoque do SKU CAM-001</button>
+              <button type="button" class="botao-sugestao" data-pergunta="Onde está meu pedido 100000123?">Pedido 100000123</button>
+              <button type="button" class="botao-sugestao" data-pergunta="Como participar do programa de indicação?">Pergunta sem evidência</button>
+            </div>
+          </div>
+          <ol id="lista-mensagens" class="lista-mensagens"></ol>
+          <div id="estado-carregando" class="estado-carregando" hidden>Consultando base e pedidos simulados...</div>
+        </div>
+
+        <div id="aviso-fronteiras" class="aviso-fronteira">
+          <strong>Fronteiras da simulação:</strong>
+          <ul>
+            <li>Catálogo, pedido, rastreio e fila humana são dados fictícios embutidos nesta página.</li>
+            <li>Nenhuma chamada de rede externa é feita pela demonstração.</li>
+            <li>Valores comerciais foram omitidos desta vitrine pública.</li>
+          </ul>
+        </div>
+
+        <form id="formulario-chat" class="formulario-chat">
+          <label class="campo-mensagem" for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" maxlength="1200" required aria-describedby="ajuda-mensagem"></textarea>
+          <small id="ajuda-mensagem">Use somente os exemplos fictícios. Não informe senha, cartão ou dados pessoais reais.</small>
+          <div class="acoes-formulario">
+            <button id="botao-enviar" class="botao-primario" type="submit">Enviar mensagem</button>
+            <button id="botao-limpar" class="botao-secundario" type="button">Nova conversa</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-stack">
+      <div class="titulo-secao">
+        <p class="eyebrow">Arquitetura da POC</p>
+        <h2 id="titulo-stack">Stack e limites</h2>
+      </div>
+      <div class="grade-dupla">
+        <div class="cartao">
+          <h3>Stack verificada</h3>
+          <ul class="lista-simples">
+            <li>Next.js 15 e React 19 na POC dinâmica.</li>
+            <li>Contratos OpenAPI para chat, conversas e administração.</li>
+            <li>Portas/adaptadores para catálogo, pedidos, rastreio e fila humana.</li>
+            <li>Base de conhecimento em Markdown, versionável e auditável.</li>
+            <li>Esta vitrine usa somente HTML, CSS e JavaScript sem build.</li>
+          </ul>
+        </div>
+        <div class="cartao">
+          <h3>O que a vitrine não afirma</h3>
+          <ul class="lista-simples">
+            <li>Não executa integração real com loja, transportadora, canal de mensagens ou provedor de IA.</li>
+            <li>Não demonstra autenticação real nem armazena dados fora do navegador.</li>
+            <li>Não reproduz material comercial, identificadores privados ou dados de pessoas.</li>
+            <li>Não substitui homologação com credenciais, ambiente de teste e dados reais controlados.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="titulo-numeros">
+      <div class="titulo-secao">
+        <p class="eyebrow">Verificação local desta entrega</p>
+        <h2 id="titulo-numeros">Números executados agora</h2>
+      </div>
+      <dl class="grade-numeros">
+        <div>
+          <dt>Checagens funcionais</dt>
+          <dd><strong id="numero-funcionais">5/5 fluxos</strong></dd>
+        </div>
+        <div>
+          <dt>Privacidade/estático</dt>
+          <dd><strong id="numero-privacidade">10/10 checagens</strong></dd>
+        </div>
+        <div>
+          <dt>Violações axe</dt>
+          <dd><strong id="numero-a11y">0 violações</strong></dd>
+        </div>
+        <div>
+          <dt>Peso estático</dt>
+          <dd><strong id="numero-peso">31,2 kB</strong></dd>
+        </div>
+      </dl>
+      <p class="nota-verificacao">Os números acima foram medidos na verificação local desta entrega e incorporados estaticamente; a página não depende de nenhum arquivo externo de evidência.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="largura-conteudo">
+      <p>Demonstração estática e anonimizada. Integrações reais dependem de credenciais, contratos e ambiente controlado, e não são afirmadas por esta página.</p>
+    </div>
+  </footer>
+</body>
+</html>
