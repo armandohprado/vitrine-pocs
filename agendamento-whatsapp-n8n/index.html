@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração estática e simulada de automação de agendamento, notificações e lembretes com idempotência.">
+  <title>Automação de agendamento e notificações — demonstração estática</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="simulation-banner" role="note">
+    SIMULADO — demonstração estática com dados fictícios, sem backend, sem chamada externa e sem credenciais.
+  </div>
+
+  <header class="page-header">
+    <div class="header-copy-block">
+      <p class="eyebrow">Vitrine técnica estática</p>
+      <h1>Automação de agendamento e notificações</h1>
+      <p class="header-copy">Execute no navegador uma reprodução simulada da prova de conceito: eventos de agendamento viram confirmações, lembretes, cancelamentos e remarcações com trilha auditável.</p>
+    </div>
+    <div class="header-card" role="group" aria-label="Fronteira da demonstração">
+      <span class="status-pill">modo simulado</span>
+      <dl>
+        <div><dt>Backend</dt><dd>ausente</dd></div>
+        <div><dt>Rede externa</dt><dd>não usada</dd></div>
+        <div><dt>Dados</dt><dd>fictícios</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="proof-panel" aria-labelledby="proof-title">
+      <div class="card proof-card">
+        <h2 id="proof-title">O que esta demonstração prova</h2>
+        <ul class="proof-list">
+          <li>Normalização de eventos de criação, cancelamento e remarcação de agendamento.</li>
+          <li>Montagem consistente de payloads de template WhatsApp e mensagens transacionais de e-mail em modo SIMULADO.</li>
+          <li>Cálculo de lembretes 24h antes, 1h antes e follow-up após o atendimento.</li>
+          <li>Cancelamento de lembretes antigos e reagendamento após remarcação.</li>
+          <li>Idempotência: entrega duplicada do mesmo evento não cria nova mensagem nem novo lembrete.</li>
+          <li>Validação local de assinatura HMAC SHA-256, incluindo rejeição de assinatura inválida.</li>
+        </ul>
+      </div>
+      <div class="card verification-card" role="region" aria-labelledby="verification-title">
+        <h2 id="verification-title">Números verificados agora</h2>
+        <dl class="metric-list">
+          <div><dt>Provas da POC</dt><dd data-metric="testes">—</dd></div>
+          <div><dt>Cenário no navegador</dt><dd data-metric="cenario">—</dd></div>
+          <div><dt>Verificação estática</dt><dd data-metric="estatica">—</dd></div>
+          <div><dt>Recursos externos</dt><dd data-metric="externos">—</dd></div>
+          <div><dt>Medição</dt><dd data-metric="quando">—</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <section class="card control-card" aria-labelledby="control-title">
+        <h2 id="control-title">Executar demonstração</h2>
+        <p>A execução usa somente dados fictícios embutidos. Nenhum formulário coleta informação pessoal e o estado desaparece ao recarregar a página.</p>
+        <div class="button-row">
+          <button type="button" id="run-proof">Executar prova simulada completa</button>
+          <button type="button" id="reset-demo" class="secondary-button">Limpar resultado</button>
+        </div>
+        <details class="details-box">
+          <summary>Fronteiras honestas da simulação</summary>
+          <ul>
+            <li>Nenhuma mensagem real é enviada para WhatsApp, e-mail, agenda ou Discord.</li>
+            <li>O agendador é representado em memória; produção exigiria fila persistente e reconciliação.</li>
+            <li>O workflow visual de automação foi validado estruturalmente na POC, não executado em uma instância real nesta página.</li>
+            <li>A chave HMAC usada aqui é pública e fictícia, somente para demonstrar o comportamento de validação.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="card result-card" aria-labelledby="result-title">
+        <div class="section-heading">
+          <h2 id="result-title">Resultado da execução</h2>
+          <span id="demo-status" class="status-pill status-pending">aguardando</span>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <h3>Nenhuma execução ainda</h3>
+          <p>Use o botão de execução. O navegador processará a mesma sequência de cenários coberta pela prova automatizada da POC.</p>
+        </div>
+        <div id="result-content" hidden>
+          <dl class="summary-list">
+            <div><dt>Mensagens WhatsApp SIMULADO</dt><dd id="metric-whatsapp">—</dd></div>
+            <div><dt>E-mails SIMULADO</dt><dd id="metric-email">—</dd></div>
+            <div><dt>Lembretes após criação</dt><dd id="metric-created-reminders">—</dd></div>
+            <div><dt>Ativos após cancelamento</dt><dd id="metric-cancelled-reminders">—</dd></div>
+            <div><dt>Novos após remarcação</dt><dd id="metric-rescheduled-reminders">—</dd></div>
+            <div><dt>Duplicidades ignoradas</dt><dd id="metric-duplicates">—</dd></div>
+          </dl>
+        </div>
+        <div class="feedback-region">
+          <p id="status-message" role="status">Pronto para executar a prova simulada.</p>
+          <p id="error-message" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <section class="card timeline-card" aria-labelledby="timeline-title">
+        <h2 id="timeline-title">Trilha auditável SIMULADO</h2>
+        <ol id="event-timeline" class="event-timeline">
+          <li>A trilha aparecerá após a execução.</li>
+        </ol>
+      </section>
+
+      <section class="card reminders-card" aria-labelledby="reminders-title">
+        <h2 id="reminders-title">Lembretes calculados</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela de lembretes simulados com rolagem horizontal">
+          <table>
+            <thead>
+              <tr><th>Cenário</th><th>Template</th><th>Rótulo</th><th>Disparo previsto</th><th>Estado</th></tr>
+            </thead>
+            <tbody id="reminders-body">
+              <tr><td colspan="5">Nenhum lembrete até a primeira execução.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card payload-card" aria-labelledby="payload-title">
+        <h2 id="payload-title">Payload WhatsApp SIMULADO</h2>
+        <p>Exemplo de estrutura gerada pela lógica portada. O telefone é composto por zeros e o conteúdo usa apenas participantes fictícios.</p>
+        <pre><code id="payload-preview">Aguardando execução.</code></pre>
+      </section>
+
+      <section class="card stack-card" aria-labelledby="stack-title">
+        <h2 id="stack-title">Stack e verificação</h2>
+        <ul class="stack-list">
+          <li>HTML semântico, CSS moderno e JavaScript sem framework ou dependência externa.</li>
+          <li>Lógica portada da POC real: normalização, templates, lembretes, idempotência, cancelamento e remarcação.</li>
+          <li>HMAC SHA-256 demonstrado com Web Crypto do navegador usando chave fictícia explicitamente pública.</li>
+          <li>Verificação local com Node.js e Microsoft Edge em modo headless/CDP, sem backend e sem rede externa na página.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <p>Esta vitrine demonstra comportamento de software em ambiente simulado; não representa operação real, homologação ou prontidão para produção.</p>
+  </footer>
+
+  <noscript>
+    <div class="noscript-warning">Esta demonstração precisa de JavaScript para executar a simulação local. Nenhum dado é enviado para fora do navegador.</div>
+  </noscript>
+
+  <script src="./dados-verificacao.js" defer></script>
+  <script src="./simulador.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
