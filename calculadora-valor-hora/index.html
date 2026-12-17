@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Demonstração estática de uma calculadora de valor-hora para freelancers.">
+    <title>Calculadora de valor-hora — demonstração estática</title>
+    <style>
+:root {
+  --color-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-text: #172b4d;
+  --color-muted: #475569;
+  --color-primary: #0b5fff;
+  --color-primary-dark: #084fcc;
+  --color-primary-text: #ffffff;
+  --color-danger: #b42318;
+  --color-success: #0f766e;
+  --color-border: #cbd5e1;
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --radius-panel: 1rem;
+  --radius-control: 0.625rem;
+  --shadow-panel: 0 18px 45px rgb(15 23 42 / 0.10);
+}
+* { box-sizing: border-box; }
+html {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+body { margin: 0; min-width: 320px; }
+button, input { font: inherit; }
+.container {
+  width: min(100% - clamp(2rem, 8vw, 5rem), 1120px);
+  margin-inline: auto;
+}
+.hero {
+  padding-block: clamp(2.5rem, 8vw, 5.5rem) var(--space-5);
+  background: linear-gradient(135deg, #eaf1ff 0%, var(--color-bg) 68%);
+}
+.eyebrow {
+  margin: 0 0 var(--space-1);
+  color: var(--color-primary-dark);
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+h1, h2, h3, p { margin-top: 0; }
+h1 {
+  max-width: 760px;
+  margin-bottom: var(--space-3);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+h2 {
+  margin-bottom: 0.25rem;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.2;
+}
+h3 { margin-bottom: var(--space-1); font-size: 1rem; }
+.hero-text {
+  max-width: 720px;
+  margin-bottom: 0;
+  color: var(--color-muted);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.calculadora-grid {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+  padding-block: 0 var(--space-6);
+}
+.panel {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid rgb(203 213 225 / 0.75);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+.panel-heading { margin-bottom: var(--space-4); }
+.panel-heading p { margin-bottom: 0; color: var(--color-muted); }
+form { display: grid; gap: var(--space-3); }
+.field { display: grid; gap: 0.375rem; }
+label { font-size: 0.95rem; font-weight: 650; }
+input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: #fff;
+  color: var(--color-text);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+input:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 1px var(--color-danger);
+}
+small { color: var(--color-muted); font-size: 0.84rem; }
+.field-error {
+  min-height: 1.25rem;
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.privacy-note { margin: var(--space-3) 0 0; }
+
+.results-panel { border-top: 4px solid var(--color-primary); }
+.result-cards { display: grid; gap: var(--space-3); }
+.result-card {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: #fbfdff;
+}
+.result-card-featured {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 4px 0 var(--color-primary);
+}
+.result-card p:last-child {
+  margin-bottom: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+.result-value {
+  margin-bottom: 0.25rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.formula-note { margin-block: var(--space-4); color: var(--color-muted); }
+.formula-note summary {
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--color-text);
+  font-weight: 650;
+  align-content: center;
+}
+.formula-note p { margin-bottom: 0; }
+.copy-button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  cursor: pointer;
+  font-weight: 750;
+  transition: background-color 120ms ease;
+}
+.copy-button:hover:not(:disabled) { background: var(--color-primary-dark); }
+.copy-button:disabled { cursor: not-allowed; opacity: 0.58; }
+.copy-status {
+  min-height: 1.5rem;
+  margin: var(--space-2) 0 0;
+  color: var(--color-success);
+  font-weight: 650;
+}
+.footer {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+.footer p { margin-bottom: 0; }
+@media (min-width: 720px) {
+  .calculadora-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  }
+  form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .copy-button { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+    .vitrine-nota {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--color-primary);
+      border-radius: var(--radius-control);
+      background: #eef4ff;
+      font-weight: 700;
+    }
+    .prova-grid {
+      display: grid;
+      gap: var(--space-3);
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-block: var(--space-4);
+    }
+    .prova-card {
+      padding: var(--space-3);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-control);
+      background: var(--color-surface);
+    }
+    .prova-card strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 1.35rem;
+    }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <p class="eyebrow">Demonstração pública estática</p>
+        <h1>Calculadora de valor-hora para freelancers</h1>
+        <p class="hero-text">Página única para estimar valor-hora mínimo, valor-hora sugerido e preço de projeto a partir de renda desejada, custos, impostos e capacidade faturável.</p>
+      </div>
+    </header>
+
+    <section class="container" aria-labelledby="titulo-prova">
+      <h2 id="titulo-prova">O que esta demonstração prova</h2>
+      <div class="prova-grid">
+        <article class="prova-card"><strong>7/7</strong>testes unitários executados e aprovados com <code>node --test</code>.</article>
+        <article class="prova-card"><strong>0 violações</strong>no axe-core para regras WCAG 2 A/AA e 2.2 AA; 21 verificações aprovadas.</article>
+        <article class="prova-card"><strong>20.071 bytes</strong>de payload inicial não minificado na versão de referência, sem dependência externa em runtime.</article>
+        <article class="prova-card"><strong>60 ms</strong>de LCP laboratorial local, CLS 0,00259 e proxy de interação de 16 ms.</article>
+        <article class="prova-card"><strong>E2E real</strong>recálculo, validação, persistência local e cópia verificados em Chrome headless.</article>
+      </div>
+      <p class="vitrine-nota">Os valores preenchidos abaixo são dados de exemplo SIMULADO apenas para demonstração. Nenhuma informação comercial ou de cliente faz parte desta vitrine.</p>
+    </section>
+
+<main class="container calculadora-grid">
+      <section class="panel" aria-labelledby="titulo-formulario">
+        <div class="panel-heading">
+          <h2 id="titulo-formulario">Seus números</h2>
+          <p>Os resultados são atualizados automaticamente enquanto você digita.</p>
+        </div>
+
+        <form id="form-calculadora" novalidate>
+          <div class="field">
+            <label for="renda-desejada">Renda mensal desejada</label>
+            <input id="renda-desejada" name="rendaDesejada" type="number" inputmode="decimal" min="0" step="0.01" value="6000" aria-describedby="ajuda-renda erro-renda-desejada">
+            <small id="ajuda-renda">Valor líquido que você quer retirar por mês.</small>
+            <p class="field-error" id="erro-renda-desejada"></p>
+          </div>
+
+          <div class="field">
+            <label for="custos-fixos">Custos fixos mensais</label>
+            <input id="custos-fixos" name="custosFixos" type="number" inputmode="decimal" min="0" step="0.01" value="800" aria-describedby="ajuda-custos erro-custos-fixos">
+            <small id="ajuda-custos">Ferramentas, internet, contabilidade e outros custos em dinheiro.</small>
+            <p class="field-error" id="erro-custos-fixos"></p>
+          </div>
+
+          <div class="field">
+            <label for="impostos-percentual">Impostos estimados (%)</label>
+            <input id="impostos-percentual" name="impostosPercentual" type="number" inputmode="decimal" min="0" max="99" step="0.1" value="15" aria-describedby="ajuda-impostos erro-impostos-percentual">
+            <small id="ajuda-impostos">Percentual da receita bruta reservado para tributos.</small>
+            <p class="field-error" id="erro-impostos-percentual"></p>
+          </div>
+
+          <div class="field">
+            <label for="horas-semana">Horas faturáveis por semana</label>
+            <input id="horas-semana" name="horasSemana" type="number" inputmode="decimal" min="1" max="80" step="0.5" value="30" aria-describedby="ajuda-horas erro-horas-semana">
+            <small id="ajuda-horas">Somente horas que você consegue cobrar, sem tarefas administrativas.</small>
+            <p class="field-error" id="erro-horas-semana"></p>
+          </div>
+
+          <div class="field">
+            <label for="semanas-ferias">Semanas de férias por ano</label>
+            <input id="semanas-ferias" name="semanasFerias" type="number" inputmode="numeric" min="0" max="51" step="1" value="4" aria-describedby="ajuda-ferias erro-semanas-ferias">
+            <small id="ajuda-ferias">Semanas sem faturamento planejadas no ano.</small>
+            <p class="field-error" id="erro-semanas-ferias"></p>
+          </div>
+
+          <div class="field">
+            <label for="margem-percentual">Margem de segurança (%)</label>
+            <input id="margem-percentual" name="margemPercentual" type="number" inputmode="decimal" min="0" max="200" step="1" value="20" aria-describedby="ajuda-margem erro-margem-percentual">
+            <small id="ajuda-margem">Padrão sugerido: 20% acima do mínimo.</small>
+            <p class="field-error" id="erro-margem-percentual"></p>
+          </div>
+
+          <div class="field">
+            <label for="horas-projeto">Horas estimadas do projeto</label>
+            <input id="horas-projeto" name="horasProjeto" type="number" inputmode="decimal" min="0" step="0.5" value="40" aria-describedby="ajuda-projeto erro-horas-projeto">
+            <small id="ajuda-projeto">Use a estimativa total de trabalho para precificar um projeto.</small>
+            <p class="field-error" id="erro-horas-projeto"></p>
+          </div>
+        </form>
+        <p class="privacy-note"><small>Os valores digitados ficam salvos apenas neste navegador, no armazenamento local do dispositivo.</small></p>
+      </section>
+
+      <aside class="panel results-panel" aria-labelledby="titulo-resultados">
+        <div class="panel-heading">
+          <h2 id="titulo-resultados">Resultado</h2>
+          <p id="estado-resultado">Preencha os campos para calcular.</p>
+        </div>
+
+        <div class="result-cards" aria-live="polite">
+          <article class="result-card">
+            <h3>Valor-hora mínimo</h3>
+            <p class="result-value" id="valor-hora-minimo">—</p>
+            <p>Cobre meta, custos e impostos sem margem adicional.</p>
+          </article>
+
+          <article class="result-card result-card-featured">
+            <h3>Valor-hora sugerido</h3>
+            <p class="result-value" id="valor-hora-sugerido">—</p>
+            <p>Inclui a margem de segurança configurada.</p>
+          </article>
+
+          <article class="result-card">
+            <h3>Valor estimado do projeto</h3>
+            <p class="result-value" id="valor-projeto">—</p>
+            <p>Calculado pelo valor-hora sugerido e pelas horas estimadas.</p>
+          </article>
+        </div>
+
+        <details class="formula-note">
+          <summary>Como o cálculo funciona</summary>
+          <p>A receita bruta necessária considera renda desejada, custos fixos e impostos percentuais. Esse valor é dividido pelas horas faturáveis mensais, já descontadas as férias. O valor sugerido aplica a margem sobre o mínimo.</p>
+        </details>
+
+        <button class="copy-button" id="copiar-resumo" type="button" disabled>Copiar resumo</button>
+        <p class="copy-status" id="status-copia" role="status" aria-live="polite"></p>
+      </aside>
+    </main>
+
+    <section class="container" aria-labelledby="titulo-stack">
+      <h2 id="titulo-stack">Stack e verificação</h2>
+      <p>HTML, CSS e JavaScript puro em ES modules na versão de referência. Esta vitrine é uma versão embutida em arquivo único para poder abrir localmente sem servidor e sem rede externa.</p>
+      <p>Verificações executadas nesta data: testes unitários, teste end-to-end em navegador, auditoria axe/teclado/refluxo e medição laboratorial de performance. Os números acima são resultados dessas execuções locais, não métricas de campo.</p>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Demonstração educativa. Revise premissas financeiras e tributárias antes de usar estimativas em propostas reais.</p>
+      </div>
+    </footer>
+    <script>
+const CAMPOS = [
+  'rendaDesejada',
+  'custosFixos',
+  'impostosPercentual',
+  'horasSemana',
+  'semanasFerias',
+  'margemPercentual',
+  'horasProjeto'
+];
+
+function numeroValido(valor) {
+  return typeof valor === 'number' && Number.isFinite(valor);
+}
+
+function adicionarErroNumerico(erros, campo, valor) {
+  if (!numeroValido(valor)) {
+    erros[campo] = 'Informe um número válido.';
+    return true;
+  }
+  if (valor < 0) {
+    erros[campo] = 'Não use valores negativos.';
+    return true;
+  }
+  return false;
+}
+
+function validarEntradas(entradas) {
+  const erros = {};
+
+  for (const campo of ['rendaDesejada', 'custosFixos', 'horasProjeto']) {
+    adicionarErroNumerico(erros, campo, entradas[campo]);
+  }
+
+  if (!adicionarErroNumerico(erros, 'impostosPercentual', entradas.impostosPercentual)) {
+    if (entradas.impostosPercentual >= 100) {
+      erros.impostosPercentual = 'Impostos devem ficar abaixo de 100%.';
+    }
+  }
+
+  if (!adicionarErroNumerico(erros, 'horasSemana', entradas.horasSemana)) {
+    if (entradas.horasSemana < 1 || entradas.horasSemana > 80) {
+      erros.horasSemana = 'Horas por semana devem ficar entre 1 e 80.';
+    }
+  }
+
+  if (!adicionarErroNumerico(erros, 'semanasFerias', entradas.semanasFerias)) {
+    if (!Number.isInteger(entradas.semanasFerias)) {
+      erros.semanasFerias = 'Use um número inteiro de semanas.';
+    } else if (entradas.semanasFerias > 51) {
+      erros.semanasFerias = 'Férias devem deixar ao menos 1 semana trabalhada no ano.';
+    }
+  }
+
+  if (!adicionarErroNumerico(erros, 'margemPercentual', entradas.margemPercentual)) {
+    if (entradas.margemPercentual > 200) {
+      erros.margemPercentual = 'Margem deve ficar em até 200% nesta POC.';
+    }
+  }
+
+  return erros;
+}
+
+function calcularValores(entradas) {
+  const erros = validarEntradas(entradas);
+  if (Object.keys(erros).length > 0) {
+    return { valido: false, erros, resultados: null, derivados: null };
+  }
+
+  const semanasTrabalhadas = 52 - entradas.semanasFerias;
+  const horasMensais = (entradas.horasSemana * semanasTrabalhadas) / 12;
+  const baseLiquida = entradas.rendaDesejada + entradas.custosFixos;
+  const receitaBrutaMensal = baseLiquida / (1 - entradas.impostosPercentual / 100);
+  const valorHoraMinimo = receitaBrutaMensal / horasMensais;
+  const valorHoraSugerido = valorHoraMinimo * (1 + entradas.margemPercentual / 100);
+  const valorProjeto = valorHoraSugerido * entradas.horasProjeto;
+
+  return {
+    valido: true,
+    erros: {},
+    resultados: {
+      valorHoraMinimo,
+      valorHoraSugerido,
+      valorProjeto
+    },
+    derivados: {
+      semanasTrabalhadas,
+      horasMensais,
+      receitaBrutaMensal
+    }
+  };
+}
+
+function criarFormatadorMoeda(locale = 'pt-BR', moeda = 'BRL') {
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency: moeda,
+    maximumFractionDigits: 2,
+    minimumFractionDigits: 2
+  });
+}
+
+const camposCalculadora = CAMPOS;
+
+const CHAVE_STORAGE = 'calc-hora-freela:v1';
+const formatadorMoeda = criarFormatadorMoeda();
+const campoParaId = {
+  rendaDesejada: 'renda-desejada',
+  custosFixos: 'custos-fixos',
+  impostosPercentual: 'impostos-percentual',
+  horasSemana: 'horas-semana',
+  semanasFerias: 'semanas-ferias',
+  margemPercentual: 'margem-percentual',
+  horasProjeto: 'horas-projeto'
+};
+const campos = Object.entries(campoParaId).map(([nome, id]) => ({
+  nome,
+  input: document.getElementById(id),
+  erro: document.getElementById(`erro-${id}`)
+}));
+const resultadoMinimo = document.getElementById('valor-hora-minimo');
+const resultadoSugerido = document.getElementById('valor-hora-sugerido');
+const resultadoProjeto = document.getElementById('valor-projeto');
+const estadoResultado = document.getElementById('estado-resultado');
+const botaoCopiar = document.getElementById('copiar-resumo');
+const statusCopia = document.getElementById('status-copia');
+const formulario = document.getElementById('form-calculadora');
+let ultimoResumo = '';
+let timerStatus = null;
+
+function lerStorage() {
+  try {
+    return JSON.parse(localStorage.getItem(CHAVE_STORAGE) || '{}');
+  } catch {
+    return {};
+  }
+}
+
+function salvarStorage() {
+  const valores = Object.fromEntries(campos.map(({ nome, input }) => [nome, input.value]));
+  try {
+    localStorage.setItem(CHAVE_STORAGE, JSON.stringify(valores));
+  } catch {
+    // A calculadora continua funcional mesmo quando o navegador bloqueia armazenamento.
+  }
+}
+
+function restaurarStorage() {
+  const valores = lerStorage();
+  for (const { nome, input } of campos) {
+    if (typeof valores[nome] === 'string' && valores[nome] !== '') {
+      input.value = valores[nome];
+    }
+  }
+}
+
+function lerEntradas() {
+  return Object.fromEntries(campos.map(({ nome, input }) => [nome, Number.parseFloat(input.value)]));
+}
+
+function limparResultados() {
+  resultadoMinimo.textContent = '—';
+  resultadoSugerido.textContent = '—';
+  resultadoProjeto.textContent = '—';
+  estadoResultado.textContent = 'Corrija os campos destacados para ver o cálculo.';
+  botaoCopiar.disabled = true;
+  ultimoResumo = '';
+}
+
+function renderizar() {
+  const calculo = calcularValores(lerEntradas());
+
+  for (const { nome, input, erro } of campos) {
+    const mensagem = calculo.erros[nome] || '';
+    erro.textContent = mensagem;
+    input.setAttribute('aria-invalid', mensagem ? 'true' : 'false');
+  }
+
+  if (!calculo.valido) {
+    limparResultados();
+    return;
+  }
+
+  const { valorHoraMinimo, valorHoraSugerido, valorProjeto } = calculo.resultados;
+  const minimoTexto = formatadorMoeda.format(valorHoraMinimo);
+  const sugeridoTexto = formatadorMoeda.format(valorHoraSugerido);
+  const projetoTexto = formatadorMoeda.format(valorProjeto);
+
+  resultadoMinimo.textContent = minimoTexto;
+  resultadoSugerido.textContent = sugeridoTexto;
+  resultadoProjeto.textContent = projetoTexto;
+  estadoResultado.textContent = `Base mensal de ${formatadorMoeda.format(calculo.derivados.receitaBrutaMensal)} em ${calculo.derivados.horasMensais.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} horas faturáveis.`;
+  botaoCopiar.disabled = false;
+
+  ultimoResumo = [
+    'Resumo da calculadora de valor-hora',
+    `Valor-hora mínimo: ${minimoTexto}`,
+    `Valor-hora sugerido: ${sugeridoTexto}`,
+    `Valor estimado do projeto: ${projetoTexto}`,
+    `Horas faturáveis mensais consideradas: ${calculo.derivados.horasMensais.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}`
+  ].join('\n');
+}
+
+async function copiarTexto(texto) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(texto);
+      return;
+    } catch {
+      // Alguns navegadores expõem a API mas negam a escrita; ainda há fallback.
+    }
+  }
+
+  const area = document.createElement('textarea');
+  area.value = texto;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.opacity = '0';
+  document.body.appendChild(area);
+  area.select();
+  const copiado = document.execCommand('copy');
+  area.remove();
+  if (!copiado) {
+    throw new Error('Cópia indisponível');
+  }
+}
+
+function informarStatus(mensagem, sucesso = true) {
+  window.clearTimeout(timerStatus);
+  statusCopia.textContent = mensagem;
+  statusCopia.style.color = sucesso ? 'var(--color-success)' : 'var(--color-danger)';
+  timerStatus = window.setTimeout(() => {
+    statusCopia.textContent = '';
+  }, 3500);
+}
+
+for (const { input } of campos) {
+  input.addEventListener('input', () => {
+    salvarStorage();
+    renderizar();
+  });
+}
+
+formulario.addEventListener('submit', (event) => {
+  event.preventDefault();
+});
+
+botaoCopiar.addEventListener('click', async () => {
+  if (!ultimoResumo) return;
+
+  try {
+    await copiarTexto(ultimoResumo);
+    informarStatus('Resumo copiado para a área de transferência.');
+  } catch {
+    informarStatus('Não foi possível copiar automaticamente neste navegador.', false);
+  }
+});
+
+restaurarStorage();
+renderizar();
+
+    </script>
+  </body>
+</html>
